@@ -45,7 +45,7 @@ export function TerminalApp() {
       case "pricing":
         return PRICING.map((p) => `${p.label.padEnd(25)}${p.price}`).join("\n");
       case "contact":
-        return `email      ${SOCIAL.email}\ntelegram   @${SOCIAL.telegram}\ninstagram  @${SOCIAL.instagram}\ngithub     ${SOCIAL.github}`;
+        return `email      ${SOCIAL.email}\ntelegram   @${SOCIAL.telegram}\ninstagram  @${SOCIAL.instagram}\ngithub     ${SOCIAL.github}\nlinkedin   in/${SOCIAL.linkedin}`;
       case "theme":
         toggleDark();
         return "Switched.";
