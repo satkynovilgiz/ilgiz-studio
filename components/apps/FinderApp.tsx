@@ -112,11 +112,12 @@ export function FinderApp({ param = "all" }: { param?: string }) {
                   onClick={(event) => {
                     event.stopPropagation();
                     setSelected(p.id);
+                    if (window.matchMedia("(pointer: coarse)").matches) open("safari", p.id);
                   }}
                   onDoubleClick={() => open("safari", p.id)}
                   className={selected === p.id ? "bg-accent text-white" : "even:bg-fill"}
                 >
-                  <td className="px-2 py-1.5">
+                  <td className="px-2 py-1.5 pointer-coarse:py-3">
                     <button onClick={(event) => event.detail === 0 && open("safari", p.id)} className="font-medium">{p.name}</button>
                   </td>
                   <td className="hidden px-2 @lg:table-cell">{p.domain}</td>
