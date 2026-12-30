@@ -37,10 +37,10 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
       <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-5">
         {pane === "appearance" && (
           <Group>
-            <div role="radiogroup" aria-label="Appearance" className="flex justify-around py-5">
+            <div role="radiogroup" aria-label="Appearance" className="flex justify-around gap-3 py-5">
               {THEMES.map((t) => (
-                <button key={t.id} role="radio" aria-checked={prefs.theme === t.id} onClick={() => setPreferences({ theme: t.id })} className="flex flex-col items-center gap-2 text-[13px]">
-                  <span className={`flex h-[58px] w-[88px] items-center justify-center rounded-lg ${prefs.theme === t.id ? `ring-[3px] ${ring}` : ""}`} style={{ background: t.bg }}>
+                <button key={t.id} role="radio" aria-checked={prefs.theme === t.id} onClick={() => setPreferences({ theme: t.id })} className="flex min-w-0 max-w-[88px] flex-1 flex-col items-center gap-2 text-[13px]">
+                  <span className={`flex h-[58px] w-full items-center justify-center rounded-lg ${prefs.theme === t.id ? `ring-[3px] ${ring}` : ""}`} style={{ background: t.bg }}>
                     <span className="h-8 w-12 rounded-md bg-[linear-gradient(#fff_30%,#c9ccd6_30%)] shadow-md" style={t.id === "dark" ? { background: "linear-gradient(#55555e 30%,#3a3a41 30%)" } : undefined} />
                   </span>
                   <span className={prefs.theme === t.id ? "font-semibold" : ""}>{t.label}</span>
