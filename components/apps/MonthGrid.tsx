@@ -16,13 +16,13 @@ export function MonthGrid({ month, today, compact, onPick }: Props) {
 
   if (compact) {
     return (
-      <span className="mt-1 grid flex-1 grid-cols-7 place-items-center text-[10px] font-medium">
+      <span className="mt-1 grid flex-1 grid-cols-7 place-items-center text-[10px] font-medium max-[359px]:text-[8.5px]">
         {WEEKDAYS.map((d) => <span key={d} className="opacity-55">{d[0]}</span>)}
         {Array.from({ length: lead }, (_, i) => <span key={`x${i}`} />)}
         {Array.from({ length: count }, (_, i) => (
           <span
             key={i}
-            className={`flex h-[17px] w-[17px] items-center justify-center rounded-full ${
+            className={`flex h-[17px] w-[17px] max-[359px]:h-[14px] max-[359px]:w-[14px] items-center justify-center rounded-full ${
               isToday(new Date(year, index, i + 1)) ? "bg-[#e5342f] font-bold text-white" : ""
             }`}
           >

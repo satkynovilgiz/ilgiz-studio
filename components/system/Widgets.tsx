@@ -39,7 +39,7 @@ export function CalendarWidget() {
     <button
       aria-label="Calendar widget"
       onClick={() => open("calendar")}
-      className="glass flex aspect-square w-full flex-col rounded-[24px] p-3.5 text-left text-ink"
+      className="glass flex aspect-square w-full flex-col rounded-[24px] p-3.5 text-left max-[359px]:p-2.5 text-ink"
     >
       <span className="text-[11px] font-bold uppercase text-[#d92b31] dark:text-[#ff6961]">
         {now?.toLocaleDateString("en-US", { month: "long" })}
