@@ -82,8 +82,8 @@ export function Widgets() {
   return (
     <div className="absolute left-5 top-12 grid w-[336px] grid-cols-2 gap-4" onPointerDown={(e) => e.stopPropagation()}>
       <div className="col-span-2"><ProfileWidget /></div>
-      <ClockWidget />
-      <CalendarWidget />
+      <div className="[@media(max-height:499px)]:hidden"><ClockWidget /></div>
+      <div className="[@media(max-height:499px)]:hidden"><CalendarWidget /></div>
       <div className="col-span-2 [@media(max-height:759px)]:hidden"><ProjectWidget /></div>
     </div>
   );
