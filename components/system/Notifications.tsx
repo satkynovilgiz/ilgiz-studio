@@ -34,7 +34,7 @@ export function Notifications() {
   }, [notify]);
 
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-[1300] md:left-auto md:right-32 md:top-10 md:w-[350px]">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-[1300] sm:left-auto sm:w-[350px] mac:top-10">
       <AnimatePresence mode="popLayout">
         {visible && (
           <motion.div
