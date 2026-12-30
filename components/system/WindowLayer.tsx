@@ -4,7 +4,9 @@ import { AnimatePresence } from "framer-motion";
 import { AppContent } from "@/components/apps/AppContent";
 import { AppScreen } from "@/components/ios/AppScreen";
 import { useMediaQuery } from "@/lib/use-media-query";
+import { APPS } from "@/lib/apps";
 import { useWindows } from "@/lib/windows";
+import { AppBoundary } from "./AppBoundary";
 import { Window } from "./Window";
 
 export function WindowLayer() {
@@ -17,7 +19,9 @@ export function WindowLayer() {
       <AnimatePresence>
         {top && (
           <AppScreen key={top.id} id={top.id}>
-            <AppContent key={top.nonce} id={top.id} param={top.param} />
+            <AppBoundary key={top.nonce} name={APPS[top.id].name}>
+              <AppContent id={top.id} param={top.param} />
+            </AppBoundary>
           </AppScreen>
         )}
       </AnimatePresence>
@@ -31,7 +35,9 @@ export function WindowLayer() {
     <AnimatePresence>
       {stable.map((win) => (
         <Window key={win.id} win={win} z={windows.indexOf(win)}>
-          <AppContent key={win.nonce} id={win.id} param={win.param} />
+          <AppBoundary key={win.nonce} name={APPS[win.id].name}>
+            <AppContent id={win.id} param={win.param} />
+          </AppBoundary>
         </Window>
       ))}
     </AnimatePresence>
