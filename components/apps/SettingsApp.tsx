@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Image as ImageIcon, PanelBottom, SunMoon } from "lucide-react";
 import { ACCENTS, DEFAULTS, setPreferences, usePreferences, type Theme } from "@/lib/preferences";
+import { useIsMac } from "@/lib/use-is-mac";
 import { WALLPAPERS } from "@/lib/wallpapers";
 import { Chips, SidebarItem, Split, Toolbar } from "./ui";
 
@@ -26,7 +27,9 @@ const ring = "ring-accent ring-offset-2 ring-offset-(--surface)";
 export function SettingsApp({ param = "appearance" }: { param?: string }) {
   const prefs = usePreferences();
   const [pane, setPane] = useState(param);
-  const nav = PANES.map((p) => ({ label: p.label, Icon: p.Icon, active: p.id === pane, onClick: () => setPane(p.id) }));
+  const isMac = useIsMac();
+  // The home screen has no Dock size or magnification to change.
+  const nav = PANES.filter((p) => isMac || p.id !== "dock").map((p) => ({ label: p.label, Icon: p.Icon, active: p.id === pane, onClick: () => setPane(p.id) }));
 
   return (
     <Split sidebar={nav.map((item) => <SidebarItem key={item.label} {...item} />)}>
