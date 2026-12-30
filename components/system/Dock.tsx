@@ -9,7 +9,7 @@ import { useSystem } from "@/lib/system";
 import { useViewport } from "@/lib/use-viewport";
 import { useWindows } from "@/lib/windows";
 
-const PINNED: AppId[] = ["safari", "mail", "photos", "calendar", "notes", "terminal", "settings"];
+const PINNED: AppId[] = ["safari", "messages", "mail", "photos", "calendar", "notes", "terminal", "settings"];
 
 interface ItemProps {
   id: string;
