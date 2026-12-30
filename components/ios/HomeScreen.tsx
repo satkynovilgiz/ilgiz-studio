@@ -38,6 +38,7 @@ export function HomeScreen() {
             <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
           ))}
           <AppButton name={linkedin.name} Icon={linkedin.Icon} onClick={() => openLink(linkedin.href)} />
+          <AppButton name={instagram.name} Icon={instagram.Icon} onClick={() => openLink(instagram.href)} />
           <AppButton name={github.name} Icon={github.Icon} onClick={() => openLink(github.href)} />
         </div>
       </div>
@@ -50,10 +51,10 @@ export function HomeScreen() {
         Search
       </button>
       <nav aria-label="Dock" className="glass mx-3 mb-[max(env(safe-area-inset-bottom),12px)] grid grid-cols-4 justify-items-center rounded-[34px] py-[15px] pad:mx-auto pad:flex pad:gap-5 pad:px-5 short:mx-auto short:mb-2 short:flex short:gap-6 short:rounded-[24px] short:px-5 short:py-2">
+        <AppButton label={false} name="Messages" Icon={APPS.messages.Icon} onClick={() => open("messages")} />
         <AppButton label={false} name="Mail" Icon={APPS.mail.Icon} onClick={() => open("mail")} />
         <AppButton label={false} name="Safari" Icon={APPS.safari.Icon} onClick={() => open("safari")} />
         <AppButton label={false} name={telegram.name} Icon={telegram.Icon} onClick={() => openLink(telegram.href)} />
-        <AppButton label={false} name={instagram.name} Icon={instagram.Icon} onClick={() => openLink(instagram.href)} />
       </nav>
     </div>
   );
