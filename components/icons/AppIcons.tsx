@@ -109,6 +109,17 @@ export function GitHubIcon() {
   );
 }
 
+export function LinkedInIcon() {
+  return (
+    <Tile from="#2a8ae0" to="#0a5cb0">
+      <g fill="#fff">
+        <circle cx="29" cy="28" r="7.5" />
+        <path d="M22.7 41h12.6v37H22.7zM43 41h12v5.2c2.2-3.700 6.700-6.2 12.300-6.2C78 40 81 47 81 57v21H68.4V59.500c0-4.700-.9-8.700-5.900-8.700-5.100 0-6.900 3.800-6.900 8.600V78H43z" />
+      </g>
+    </Tile>
+  );
+}
+
 export function AboutIcon() {
   return (
     // eslint-disable-next-line @next/next/no-img-element

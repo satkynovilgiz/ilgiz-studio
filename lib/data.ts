@@ -5,16 +5,17 @@ import type {
   ProcessStep,
 } from "./types";
 
-// Replace with real handles when ready to launch.
 export const SOCIAL = {
   telegram: "ilgizsatkynov",
   instagram: "ilgizsatkynov",
   github: "satkynovilgiz",
+  linkedin: "ilgizsatkynov",
   email: "satkynovilgiz2008@gmail.com",
 };
 
 export const TELEGRAM_URL = `https://t.me/${SOCIAL.telegram}`;
 export const GITHUB_URL = `https://github.com/${SOCIAL.github}`;
+export const LINKEDIN_URL = `https://www.linkedin.com/in/${SOCIAL.linkedin}/`;
 export const INSTAGRAM_URL = `https://instagram.com/${SOCIAL.instagram}`;
 
 export const PROJECTS: Project[] = [

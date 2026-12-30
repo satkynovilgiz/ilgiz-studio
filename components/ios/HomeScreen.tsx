@@ -23,7 +23,7 @@ const SHORT: Partial<Record<AppId, string>> = { finder: "Work", settings: "Setti
 export function HomeScreen() {
   const { open } = useWindows();
   const { setOverlay } = useSystem();
-  const [telegram, instagram, github] = LINKS;
+  const [linkedin, telegram, instagram, github] = LINKS;
 
   return (
     <div className="absolute inset-0 flex flex-col pt-[max(env(safe-area-inset-top),16px)] md:hidden">
@@ -37,6 +37,7 @@ export function HomeScreen() {
           {GRID.map((id) => (
             <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
           ))}
+          <AppButton name={linkedin.name} Icon={linkedin.Icon} onClick={() => openLink(linkedin.href)} />
           <AppButton name={github.name} Icon={github.Icon} onClick={() => openLink(github.href)} />
         </div>
       </div>

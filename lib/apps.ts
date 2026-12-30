@@ -5,6 +5,7 @@ import {
   FinderIcon,
   GitHubIcon,
   InstagramIcon,
+  LinkedInIcon,
   MailIcon,
   NotesIcon,
   PhotosIcon,
@@ -13,7 +14,7 @@ import {
   TelegramIcon,
   TerminalIcon,
 } from "@/components/icons/AppIcons";
-import { GITHUB_URL, INSTAGRAM_URL, TELEGRAM_URL } from "./data";
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, TELEGRAM_URL } from "./data";
 
 export type AppId =
   | "finder"
@@ -59,6 +60,7 @@ export const APPS: Record<AppId, AppInfo> = {
 export const APP_LIST = Object.values(APPS);
 
 export const LINKS = [
+  { id: "linkedin", name: "LinkedIn", Icon: LinkedInIcon, href: LINKEDIN_URL },
   { id: "telegram", name: "Telegram", Icon: TelegramIcon, href: TELEGRAM_URL },
   { id: "instagram", name: "Instagram", Icon: InstagramIcon, href: INSTAGRAM_URL },
   { id: "github", name: "GitHub", Icon: GitHubIcon, href: GITHUB_URL },
