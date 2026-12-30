@@ -156,7 +156,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
       onPointerDown={onPointerDown}
       onDoubleClick={(event) => inTitleBar(event.target) && toggleMaximize(win.id)}
       style={{ left: shown.x, top: shown.y, width: shown.w, height: shown.h, zIndex: 100 + z }}
-      className={`group/window fixed rounded-[14px] outline-none [--lights:92px] ${
+      className={`group/window fixed rounded-[14px] outline-none [--aside-top:50px] [--lights:92px] ${
         moving ? "" : "transition-[left,top,width,height] duration-300 ease-out"
       } ${
         isActive
