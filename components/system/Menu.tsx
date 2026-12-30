@@ -10,7 +10,9 @@ export type MenuEntry =
 export function Menu({ entries, onClose, label }: { entries: MenuEntry[]; onClose: () => void; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
