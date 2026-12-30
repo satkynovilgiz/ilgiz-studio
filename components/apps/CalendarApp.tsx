@@ -17,7 +17,7 @@ export function CalendarApp() {
   return (
     <div className="flex h-full flex-col bg-surface">
       <Toolbar>
-        <h2 className="flex-1 truncate text-[20px]">
+        <h2 className="flex-1 truncate text-[14px] min-[360px]:text-[17px] sm:text-[20px]">
           <strong>{month.toLocaleDateString("en-US", { month: "long" })}</strong> {month.getFullYear()}
         </h2>
         <IconButton label="Previous month" Icon={ChevronLeft} onClick={() => setOffset(offset - 1)} />

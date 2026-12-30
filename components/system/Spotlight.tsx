@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
-import { buildIndex, search } from "@/lib/search";
+import { buildIndex, search, suggestions } from "@/lib/search";
 import { useSystem } from "@/lib/system";
 import { useWindows } from "@/lib/windows";
 
@@ -13,7 +13,7 @@ export function Spotlight() {
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const index = useMemo(() => buildIndex(open), [open]);
-  const results = search(index, query);
+  const results = query.trim() ? search(index, query) : suggestions(index);
 
   const run = (i: number) => {
     const result = results[i];
@@ -23,7 +23,7 @@ export function Spotlight() {
   };
 
   return (
-    <div className="fixed inset-0 z-[1200] flex justify-center px-4 pt-[max(18vh,72px)]" onPointerDown={() => setOverlay(null)}>
+    <div className="fixed inset-0 z-[1200] flex justify-center px-4 pt-[max(18vh,72px)] short:pt-3" onPointerDown={() => setOverlay(null)}>
       <motion.div
         role="dialog"
         aria-label="Spotlight search"
@@ -61,26 +61,24 @@ export function Spotlight() {
             className="w-full bg-transparent text-[22px] outline-none placeholder:text-ink/45"
           />
         </label>
-        {query.trim() && (
-          <ul id="spotlight-results" role="listbox" aria-label="Results" className="border-t border-line p-2">
-            {results.map((result, i) => (
-              <li
-                key={result.id}
-                id={`hit-${result.id}`}
-                role="option"
-                aria-selected={i === cursor}
-                onPointerMove={() => setCursor(i)}
-                onClick={() => run(i)}
-                className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] ${i === cursor ? "bg-accent text-white" : ""}`}
-              >
-                <span className="h-7 w-7"><result.Icon /></span>
-                <span className="flex-1 truncate">{result.title}</span>
-                <span className="text-[13px] opacity-65">{result.kind}</span>
-              </li>
-            ))}
-            {results.length === 0 && <li className="px-3 py-3 text-[15px] opacity-65">No results for “{query.trim()}”</li>}
-          </ul>
-        )}
+        <ul id="spotlight-results" role="listbox" aria-label={query.trim() ? "Results" : "Suggestions"} className="thin-scrollbar max-h-[min(400px,48dvh)] overflow-y-auto border-t border-line p-2">
+          {results.map((result, i) => (
+            <li
+              key={result.id}
+              id={`hit-${result.id}`}
+              role="option"
+              aria-selected={i === cursor}
+              onPointerMove={() => setCursor(i)}
+              onClick={() => run(i)}
+              className={`flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] ${i === cursor ? "bg-accent text-white" : ""}`}
+            >
+              <span className="h-7 w-7"><result.Icon /></span>
+              <span className="flex-1 truncate">{result.title}</span>
+              <span className="text-[13px] opacity-65">{result.kind}</span>
+            </li>
+          ))}
+          {results.length === 0 && <li className="px-3 py-3 text-[15px] opacity-65">No results for “{query.trim()}”</li>}
+        </ul>
       </motion.div>
     </div>
   );

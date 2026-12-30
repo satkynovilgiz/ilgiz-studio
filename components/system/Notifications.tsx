@@ -23,7 +23,7 @@ export function Notifications() {
       } catch {
         // Storage unavailable: greet anyway.
       }
-      const touch = window.matchMedia("(max-width: 767px)").matches;
+      const touch = !window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
       notify(
         "Welcome to ILGIZ.STUDIO",
         touch ? "Tap an app to look around." : "Double-click a folder, or press ⌘K / Ctrl K to search.",
@@ -34,7 +34,7 @@ export function Notifications() {
   }, [notify]);
 
   return (
-    <div aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-[1300] md:left-auto md:right-32 md:top-10 md:w-[350px]">
+    <div aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-[1300] sm:left-auto sm:w-[350px] mac:top-10">
       <AnimatePresence mode="popLayout">
         {visible && (
           <motion.div
@@ -46,7 +46,7 @@ export function Notifications() {
             className="glass pointer-events-auto flex items-center gap-3 rounded-[22px] p-3 text-[13px] text-ink"
           >
             <span className="h-10 w-10 shrink-0"><AboutIcon /></span>
-            <span className="min-w-0 flex-1 leading-snug">
+            <span className="min-w-0 flex-1 leading-snug [overflow-wrap:anywhere]">
               <span className="block font-semibold">{notice.title}</span>
               {notice.body}
             </span>

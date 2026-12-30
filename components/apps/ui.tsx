@@ -4,7 +4,7 @@ import type { ComponentType, ReactNode } from "react";
 
 /**
  * Shared window furniture. data-drag marks areas that move the window.
- * --lights is the space the traffic lights need; it's unset on phones.
+ * --lights and --aside-top make room for the traffic lights; both are unset on touch screens.
  */
 export function Split({ sidebar, children }: { sidebar: ReactNode; children: ReactNode }) {
   return (
@@ -12,11 +12,11 @@ export function Split({ sidebar, children }: { sidebar: ReactNode; children: Rea
       <div className="flex h-full">
         <aside
           data-drag
-          className="thin-scrollbar hidden w-[200px] shrink-0 overflow-y-auto border-r border-line bg-sidebar px-2.5 pb-3 pt-[50px] text-[13px] backdrop-blur-2xl @2xl:block"
+          className="thin-scrollbar hidden w-[200px] shrink-0 overflow-y-auto border-r border-line bg-sidebar px-2.5 pb-3 pt-[var(--aside-top,14px)] text-[13px] pointer-coarse:text-[15px] backdrop-blur-2xl @2xl:block"
         >
           {sidebar}
         </aside>
-        <div className="flex min-w-0 flex-1 flex-col bg-surface">{children}</div>
+        <div className="relative flex min-w-0 flex-1 flex-col bg-surface">{children}</div>
       </div>
     </div>
   );
@@ -51,7 +51,7 @@ export function SidebarItem({ label, Icon, active, onClick }: NavItem) {
     <button
       onClick={onClick}
       aria-current={active ? "true" : undefined}
-      className={`flex h-[30px] w-full items-center gap-2 rounded-lg px-2 text-left ${active ? "bg-accent text-white" : "hover:bg-fill"}`}
+      className={`flex h-[30px] w-full items-center gap-2 rounded-lg px-2 text-left pointer-coarse:h-11 pointer-coarse:gap-3 ${active ? "bg-accent text-white" : "hover:bg-fill"}`}
     >
       {Icon && <Icon className={`h-4 w-4 shrink-0 ${active ? "" : "text-accent"}`} />}
       <span className="truncate">{label}</span>
@@ -68,7 +68,7 @@ export function Chips({ items }: { items: NavItem[] }) {
           key={item.label}
           onClick={item.onClick}
           aria-current={item.active ? "true" : undefined}
-          className={`h-8 shrink-0 rounded-full px-3.5 font-medium ${item.active ? "bg-accent text-white" : "bg-fill"}`}
+          className={`h-8 shrink-0 rounded-full px-3.5 font-medium pointer-coarse:h-9 ${item.active ? "bg-accent text-white" : "bg-fill"}`}
         >
           {item.label}
         </button>
@@ -83,12 +83,14 @@ export function IconButton({
   active,
   disabled,
   onClick,
+  className = "",
 }: {
   label: string;
   Icon: ComponentType<{ className?: string }>;
   active?: boolean;
   disabled?: boolean;
   onClick: () => void;
+  className?: string;
 }) {
   return (
     <button
@@ -97,7 +99,7 @@ export function IconButton({
       aria-pressed={active}
       disabled={disabled}
       onClick={onClick}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-fill disabled:opacity-30 ${active ? "bg-fill" : ""}`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-fill enabled:active:scale-95 disabled:opacity-30 pointer-coarse:h-10 pointer-coarse:w-10 ${active ? "bg-fill" : ""} ${className}`}
     >
       <Icon className="h-[17px] w-[17px]" />
     </button>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight, Home, Search } from "lucide-react";
 import { LINKS, openLink } from "@/lib/apps";
 import { PROJECTS } from "@/lib/data";
+import type { Project } from "@/lib/types";
 import { useHistory } from "@/lib/use-history";
 import { useWindows } from "@/lib/windows";
 import { ProjectArt } from "./ProjectArt";
@@ -32,7 +33,7 @@ export function SafariApp({ param = START }: { param?: string }) {
         <IconButton label="Start page" Icon={Home} onClick={() => go(START)} />
       </Toolbar>
       <div key={current} className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
-        {project ? <ProjectPage id={project.id} /> : current === START ? <StartPage onOpen={go} /> : <NotFound address={current} />}
+        {project ? <ProjectPage id={project.id} onOpen={go} /> : current === START ? <StartPage onOpen={go} /> : <NotFound address={current} />}
       </div>
     </div>
   );
@@ -62,11 +63,23 @@ function AddressBar({ address, onVisit }: { address: string; onVisit: (value: st
   );
 }
 
+function ProjectCard({ project, onOpen }: { project: Project; onOpen: (id: string) => void }) {
+  return (
+    <button onClick={() => onOpen(project.id)} className="group w-full text-left active:opacity-80">
+      <span className="block overflow-hidden rounded-xl shadow-[0_0_0_0.5px_var(--line),0_4px_14px_rgba(0,0,0,0.16)] transition-transform duration-300 motion-safe:group-hover:-translate-y-1">
+        <ProjectArt project={project} />
+      </span>
+      <span className="mt-2 block text-[13px] font-semibold">{project.name}</span>
+      <span className="block text-[12px] text-ink-2">{project.domain}</span>
+    </button>
+  );
+}
+
 function StartPage({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <div className="mx-auto max-w-3xl px-6 py-8">
       <h2 className="text-[20px] font-bold">Favorites</h2>
-      <ul className="mt-4 flex gap-6">
+      <ul className="mt-4 flex gap-4 @md:gap-6">
         {LINKS.map(({ id, name, Icon, href }) => (
           <li key={id}>
             <button onClick={() => openLink(href)} className="flex flex-col items-center gap-2 text-[12px] active:opacity-70">
@@ -80,13 +93,7 @@ function StartPage({ onOpen }: { onOpen: (id: string) => void }) {
       <ul className="mt-4 grid grid-cols-1 gap-5 @md:grid-cols-2 @3xl:grid-cols-3">
         {PROJECTS.map((p) => (
           <li key={p.id}>
-            <button onClick={() => onOpen(p.id)} className="w-full text-left active:opacity-80">
-              <span className="block overflow-hidden rounded-xl shadow-[0_0_0_0.5px_var(--line),0_4px_14px_rgba(0,0,0,0.16)]">
-                <ProjectArt project={p} />
-              </span>
-              <span className="mt-2 block text-[13px] font-semibold">{p.name}</span>
-              <span className="block text-[12px] text-ink-2">{p.domain}</span>
-            </button>
+            <ProjectCard project={p} onOpen={onOpen} />
           </li>
         ))}
       </ul>
@@ -94,9 +101,11 @@ function StartPage({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
-function ProjectPage({ id }: { id: string }) {
+function ProjectPage({ id, onOpen }: { id: string; onOpen: (id: string) => void }) {
   const { open } = useWindows();
-  const project = PROJECTS.find((p) => p.id === id)!;
+  const at = PROJECTS.findIndex((p) => p.id === id);
+  const project = PROJECTS[at];
+  const more = [1, 2, 3].map((n) => PROJECTS[(at + n) % PROJECTS.length]);
   return (
     <article>
       <ProjectArt project={project} as="h1" />
@@ -119,6 +128,12 @@ function ProjectPage({ id }: { id: string }) {
           Ask for something similar
         </button>
       </div>
+      <section className="mx-auto max-w-3xl border-t border-line px-6 py-8">
+        <h2 className="text-[20px] font-bold">More projects</h2>
+        <ul className="mt-4 grid grid-cols-1 gap-5 @md:grid-cols-3">
+          {more.map((p) => <li key={p.id}><ProjectCard project={p} onOpen={onOpen} /></li>)}
+        </ul>
+      </section>
     </article>
   );
 }

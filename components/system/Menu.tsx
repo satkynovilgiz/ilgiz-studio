@@ -10,12 +10,15 @@ export type MenuEntry =
 export function Menu({ entries, onClose, label }: { entries: MenuEntry[]; onClose: () => void; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => ref.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+  }, []);
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
     const items = [...ref.current!.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+    if (event.key === "Home" || event.key === "End") return items.at(event.key === "Home" ? 0 : -1)?.focus();
     const index = items.indexOf(document.activeElement as HTMLButtonElement);
     const step = event.key === "ArrowDown" ? 1 : -1;
     const next = index === -1 ? (step === 1 ? 0 : items.length - 1) : (index + step + items.length) % items.length;

@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Images, LayoutTemplate, Mountain, X } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import { setPreferences, usePreferences } from "@/lib/preferences";
 import { WALLPAPERS } from "@/lib/wallpapers";
+import { useWindows } from "@/lib/windows";
 import { ProjectArt } from "./ProjectArt";
 import { Chips, IconButton, SidebarItem, SidebarTitle, Split, Toolbar } from "./ui";
 
@@ -32,11 +34,25 @@ const ALBUMS = [
 
 export function PhotosApp() {
   const { wallpaper } = usePreferences();
+  const { active } = useWindows();
   const [album, setAlbum] = useState("all");
   const [viewing, setViewing] = useState<number | null>(null);
   const photos = PHOTOS.filter((p) => album === "all" || p.album === album);
   const photo = viewing === null ? null : photos[viewing];
   const step = (by: number) => setViewing((i) => (i === null ? i : (i + by + photos.length) % photos.length));
+
+  const count = photos.length;
+  const listening = viewing !== null && active === "photos";
+  useEffect(() => {
+    if (!listening) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") setViewing((i) => ((i ?? 0) + 1) % count);
+      else if (event.key === "ArrowLeft") setViewing((i) => ((i ?? 0) - 1 + count) % count);
+      else if (event.key === "Escape") setViewing(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [listening, count]);
 
   const nav = ALBUMS.map((a) => ({
     label: a.label,
@@ -78,18 +94,23 @@ export function PhotosApp() {
       </Toolbar>
       <Chips items={nav} />
       {photo ? (
-        <div
-          className="flex min-h-0 flex-1 items-center justify-center bg-black/90 p-4"
-          tabIndex={-1}
-          onKeyDown={(event) => event.key === "Escape" && setViewing(null)}
+        <motion.div
+          key={photo.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.18 }}
+          onPanEnd={(_, info) => {
+            if (Math.abs(info.offset.x) > 50 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) step(info.offset.x < 0 ? 1 : -1);
+          }}
+          className="flex min-h-0 flex-1 touch-pan-y items-center justify-center overflow-hidden bg-black/90 p-4"
         >
           {photo.project ? (
             <div className="w-full max-w-4xl overflow-hidden rounded-lg"><ProjectArt project={photo.project} /></div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo.full} alt={photo.title} className="max-h-full max-w-full rounded-lg object-contain" />
+            <img src={photo.full} alt={photo.title} draggable={false} className="max-h-full max-w-full rounded-lg object-contain" />
           )}
-        </div>
+        </motion.div>
       ) : (
         <ul className="thin-scrollbar grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-1 overflow-y-auto p-1 @xl:grid-cols-3 @4xl:grid-cols-4">
           {photos.map((p, i) => (

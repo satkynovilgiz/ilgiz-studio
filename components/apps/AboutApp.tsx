@@ -1,5 +1,6 @@
 "use client";
 
+import { LINKS, openLink } from "@/lib/apps";
 import { ABOUT_ROWS } from "@/lib/data";
 import { useWindows } from "@/lib/windows";
 
@@ -19,6 +20,15 @@ export function AboutApp() {
           </div>
         ))}
       </dl>
+      <ul className="mt-6 flex gap-4">
+        {LINKS.map(({ id, name, Icon, href }) => (
+          <li key={id}>
+            <button aria-label={name} title={name} onClick={() => openLink(href)} className="block h-10 w-10 transition-transform hover:scale-110 active:scale-95">
+              <Icon />
+            </button>
+          </li>
+        ))}
+      </ul>
       <button onClick={() => open("notes", "about")} className="mt-6 rounded-full bg-fill px-5 py-2 text-[13px] font-medium active:opacity-70">
         More Info…
       </button>

@@ -26,7 +26,7 @@ export function Desktop() {
 
   return (
     <div
-      className="absolute inset-0 hidden md:block"
+      className="absolute inset-0 hidden mac:block"
       onContextMenu={onContextMenu}
       onPointerDown={() => {
         setSelected(null);

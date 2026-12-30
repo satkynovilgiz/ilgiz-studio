@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Windows need a mouse. Phones and iPads get the home screen, whatever their size. */
+/* Home screen layouts: `pad` for iPads, `short` for a phone on its side. */
+@custom-variant pad (@media (min-width: 700px) and (min-height: 501px));
+@custom-variant short (@media (max-height: 500px));
+@custom-variant mac (@media (min-width: 768px) and (pointer: fine));
 
 :root {
   color-scheme: light;
@@ -14,6 +19,7 @@
   --fill: rgba(0, 0, 0, 0.055);
   --glass: rgba(246, 246, 250, 0.72);
   --glass-edge: rgba(255, 255, 255, 0.55);
+  --glass-shine: rgba(255, 255, 255, 0.34);
 }
 
 .dark {
@@ -27,6 +33,7 @@
   --fill: rgba(255, 255, 255, 0.08);
   --glass: rgba(34, 34, 42, 0.56);
   --glass-edge: rgba(255, 255, 255, 0.2);
+  --glass-shine: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
@@ -81,7 +88,7 @@ summary {
   background: #0d1530 var(--wp-sm) center / cover no-repeat;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px), (orientation: landscape) {
   .wallpaper {
     background-image: var(--wp);
   }
@@ -89,7 +96,7 @@ summary {
 
 /* Translucent system material: menus, dock, widgets, panels. */
 .glass {
-  background: var(--glass);
+  background: linear-gradient(160deg, var(--glass-shine), transparent 42%), var(--glass);
   -webkit-backdrop-filter: blur(36px) saturate(180%);
   backdrop-filter: blur(36px) saturate(180%);
   box-shadow:
@@ -105,6 +112,17 @@ summary {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* Selected title text would turn the next window drag into a text drag. */
+[data-drag] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-drag] :is(input, textarea) {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .on-wallpaper {

@@ -3,10 +3,14 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import type { AppId } from "./apps";
 
+export type Tile = "left" | "right";
+
 export interface WindowState {
   id: AppId;
   minimized: boolean;
   maximized: boolean;
+  /** Filling half of the screen. */
+  tile: Tile | null;
   /** What the app should show: a folder, a note, a project… */
   param?: string;
   /** Bumped when a new param arrives so the app remounts on it. */
@@ -25,6 +29,7 @@ interface WindowsValue {
   focus: (id: AppId) => void;
   minimize: (id: AppId) => void;
   toggleMaximize: (id: AppId) => void;
+  setTile: (id: AppId, tile: Tile | null) => void;
 }
 
 const WindowsContext = createContext<WindowsValue | null>(null);
@@ -53,7 +58,7 @@ export function WindowsProvider({ children }: { children: ReactNode }) {
             });
           }
           const slot = prev.length === 0 ? 0 : Math.max(...prev.map((w) => w.slot)) + 1;
-          return [...prev, { id, param, minimized: false, maximized: false, nonce: 0, slot }];
+          return [...prev, { id, param, minimized: false, maximized: false, tile: null, nonce: 0, slot }];
         }),
       close: (id) => setWindows((prev) => prev.filter((w) => w.id !== id)),
       closeAll: () => setWindows([]),
@@ -66,8 +71,9 @@ export function WindowsProvider({ children }: { children: ReactNode }) {
         setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, minimized: true } : w))),
       toggleMaximize: (id) => setWindows((prev) => {
         const target = prev.find((w) => w.id === id);
-        return target ? toFront(prev, id, { maximized: !target.maximized }) : prev;
+        return target ? toFront(prev, id, { maximized: !target.maximized, tile: null }) : prev;
       }),
+      setTile: (id, tile) => setWindows((prev) => toFront(prev, id, { tile, maximized: false })),
     };
   }, [windows]);
 

@@ -5,7 +5,9 @@ import {
   FinderIcon,
   GitHubIcon,
   InstagramIcon,
+  LinkedInIcon,
   MailIcon,
+  MessagesIcon,
   NotesIcon,
   PhotosIcon,
   SafariIcon,
@@ -13,12 +15,13 @@ import {
   TelegramIcon,
   TerminalIcon,
 } from "@/components/icons/AppIcons";
-import { GITHUB_URL, INSTAGRAM_URL, TELEGRAM_URL } from "./data";
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, TELEGRAM_URL } from "./data";
 
 export type AppId =
   | "finder"
   | "safari"
   | "mail"
+  | "messages"
   | "photos"
   | "calendar"
   | "notes"
@@ -48,6 +51,7 @@ export const APPS: Record<AppId, AppInfo> = {
   finder: app("finder", "Finder", FinderIcon, [920, 580]),
   safari: app("safari", "Safari", SafariIcon, [1040, 680]),
   mail: app("mail", "Mail", MailIcon, [800, 560]),
+  messages: app("messages", "Messages", MessagesIcon, [560, 600]),
   photos: app("photos", "Photos", PhotosIcon, [940, 620]),
   calendar: app("calendar", "Calendar", CalendarIcon, [820, 600]),
   notes: app("notes", "Notes", NotesIcon, [860, 580]),
@@ -59,6 +63,7 @@ export const APPS: Record<AppId, AppInfo> = {
 export const APP_LIST = Object.values(APPS);
 
 export const LINKS = [
+  { id: "linkedin", name: "LinkedIn", Icon: LinkedInIcon, href: LINKEDIN_URL },
   { id: "telegram", name: "Telegram", Icon: TelegramIcon, href: TELEGRAM_URL },
   { id: "instagram", name: "Instagram", Icon: InstagramIcon, href: INSTAGRAM_URL },
   { id: "github", name: "GitHub", Icon: GitHubIcon, href: GITHUB_URL },

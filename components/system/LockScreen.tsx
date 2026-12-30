@@ -39,7 +39,8 @@ export function LockScreen() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/ilgiz.webp" alt="" className="h-14 w-14 rounded-full object-cover" />
         <span className="text-[15px] font-semibold">Ilgiz Satkynov</span>
-        <span className="text-[13px] opacity-80">Click or press any key to unlock</span>
+        <span className="text-[13px] opacity-80 pointer-coarse:hidden">Click or press any key to unlock</span>
+        <span className="hidden text-[13px] opacity-80 pointer-coarse:block">Tap to unlock</span>
       </span>
     </motion.button>
   );

@@ -5,10 +5,23 @@ import { MenuBar } from "@/components/system/MenuBar";
 import { Overlays } from "@/components/system/Overlays";
 import { Wallpaper } from "@/components/system/Wallpaper";
 import { WindowLayer } from "@/components/system/WindowLayer";
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, TELEGRAM_URL } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
+
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ilgiz Satkynov",
+  jobTitle: "Web Designer & Developer",
+  url: SITE_URL,
+  image: `${SITE_URL}/ilgiz.webp`,
+  sameAs: [LINKEDIN_URL, GITHUB_URL, INSTAGRAM_URL, TELEGRAM_URL],
+};
 
 export default function Home() {
   return (
     <main className="relative isolate h-dvh w-full overflow-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
       <Wallpaper />
       <MenuBar />
       <Desktop />

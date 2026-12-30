@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Image as ImageIcon, PanelBottom, SunMoon } from "lucide-react";
 import { ACCENTS, DEFAULTS, setPreferences, usePreferences, type Theme } from "@/lib/preferences";
+import { useIsMac } from "@/lib/use-is-mac";
 import { WALLPAPERS } from "@/lib/wallpapers";
 import { Chips, SidebarItem, Split, Toolbar } from "./ui";
 
@@ -26,7 +27,9 @@ const ring = "ring-accent ring-offset-2 ring-offset-(--surface)";
 export function SettingsApp({ param = "appearance" }: { param?: string }) {
   const prefs = usePreferences();
   const [pane, setPane] = useState(param);
-  const nav = PANES.map((p) => ({ label: p.label, Icon: p.Icon, active: p.id === pane, onClick: () => setPane(p.id) }));
+  const isMac = useIsMac();
+  // The home screen has no Dock size or magnification to change.
+  const nav = PANES.filter((p) => isMac || p.id !== "dock").map((p) => ({ label: p.label, Icon: p.Icon, active: p.id === pane, onClick: () => setPane(p.id) }));
 
   return (
     <Split sidebar={nav.map((item) => <SidebarItem key={item.label} {...item} />)}>
@@ -37,10 +40,10 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
       <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-5">
         {pane === "appearance" && (
           <Group>
-            <div role="radiogroup" aria-label="Appearance" className="flex justify-around py-5">
+            <div role="radiogroup" aria-label="Appearance" className="flex justify-around gap-3 py-5">
               {THEMES.map((t) => (
-                <button key={t.id} role="radio" aria-checked={prefs.theme === t.id} onClick={() => setPreferences({ theme: t.id })} className="flex flex-col items-center gap-2 text-[13px]">
-                  <span className={`flex h-[58px] w-[88px] items-center justify-center rounded-lg ${prefs.theme === t.id ? `ring-[3px] ${ring}` : ""}`} style={{ background: t.bg }}>
+                <button key={t.id} role="radio" aria-checked={prefs.theme === t.id} onClick={() => setPreferences({ theme: t.id })} className="flex min-w-0 max-w-[88px] flex-1 flex-col items-center gap-2 text-[13px]">
+                  <span className={`flex h-[58px] w-full items-center justify-center rounded-lg ${prefs.theme === t.id ? `ring-[3px] ${ring}` : ""}`} style={{ background: t.bg }}>
                     <span className="h-8 w-12 rounded-md bg-[linear-gradient(#fff_30%,#c9ccd6_30%)] shadow-md" style={t.id === "dark" ? { background: "linear-gradient(#55555e 30%,#3a3a41 30%)" } : undefined} />
                   </span>
                   <span className={prefs.theme === t.id ? "font-semibold" : ""}>{t.label}</span>
@@ -58,7 +61,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
                     aria-label={a.name}
                     title={a.name}
                     onClick={() => setPreferences({ accent: a.value })}
-                    className={`h-[22px] w-[22px] rounded-full ${prefs.accent === a.value ? `ring-2 ${ring}` : ""}`}
+                    className={`h-[22px] w-[22px] rounded-full pointer-coarse:h-7 pointer-coarse:w-7 ${prefs.accent === a.value ? `ring-2 ${ring}` : ""}`}
                     style={{ background: a.value }}
                   />
                 ))}

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { BatteryFull, Search, SlidersHorizontal, Wifi } from "lucide-react";
 import { AppleLogo } from "@/components/icons/AppIcons";
 import { APPS, LINKS, openLink } from "@/lib/apps";
 import { PROJECTS } from "@/lib/data";
@@ -16,7 +16,7 @@ import { Menu, type MenuEntry } from "./Menu";
 export function MenuBar() {
   const now = useNow();
   const router = useRouter();
-  const { windows, active, open, close, closeAll, focus, minimize, toggleMaximize } = useWindows();
+  const { windows, active, open, close, closeAll, focus, minimize, toggleMaximize, setTile } = useWindows();
   const { overlay, setOverlay } = useSystem();
   const [menu, setMenu] = useState<string | null>(null);
 
@@ -72,6 +72,9 @@ export function MenuBar() {
     Window: [
       { label: "Minimize", disabled: noWindow, run: () => active && minimize(active) },
       { label: "Zoom", disabled: noWindow, run: () => active && toggleMaximize(active) },
+      "divider",
+      { label: "Move to Left Side of Screen", disabled: noWindow, run: () => active && setTile(active, "left") },
+      { label: "Move to Right Side of Screen", disabled: noWindow, run: () => active && setTile(active, "right") },
       ...(windows.length ? ["divider" as const] : []),
       ...[...windows]
         .sort((a, b) => a.slot - b.slot)
@@ -85,15 +88,24 @@ export function MenuBar() {
     ],
   };
 
+  // Left and right move between open menus, as on a Mac.
+  const onMenuKey = (event: ReactKeyboardEvent) => {
+    if (!menu || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+    event.preventDefault();
+    const names = Object.keys(menus);
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    setMenu(names[(names.indexOf(menu) + step + names.length) % names.length]);
+  };
+
   const item = "flex h-[22px] items-center rounded-md px-2.5";
 
   return (
     <>
       {menu && <div className="fixed inset-0 z-[1090]" onPointerDown={() => setMenu(null)} />}
-      <header className="fixed inset-x-0 top-0 z-[1100] hidden h-7 items-center justify-between px-2 text-[13px] text-white [text-shadow:0_0_3px_rgba(0,0,0,0.35)] md:flex">
+      <header className="fixed inset-x-0 top-0 z-[1100] hidden h-7 items-center justify-between px-2 text-[13px] text-white [text-shadow:0_0_3px_rgba(0,0,0,0.35)] mac:flex">
         {/* Blur sits on its own layer: on the header it would stop the menus from blurring. */}
         <div className="absolute inset-0 -z-10 bg-black/20 backdrop-blur-2xl backdrop-saturate-150" />
-        <nav aria-label="Menu bar" className="flex items-center">
+        <nav aria-label="Menu bar" onKeyDown={onMenuKey} className="flex items-center">
           {Object.entries(menus).map(([name, entries], index) => (
             <div key={index} className="relative">
               <button
@@ -116,6 +128,10 @@ export function MenuBar() {
         </nav>
 
         <div className="flex items-center">
+          <span aria-hidden className="mr-1 hidden items-center gap-3.5 px-2 lg:flex">
+            <BatteryFull className="h-[19px] w-[19px]" strokeWidth={1.8} />
+            <Wifi className="h-4 w-4" strokeWidth={2.4} />
+          </span>
           <button aria-label="Spotlight search" onClick={() => setOverlay("spotlight")} className={item}>
             <Search className="h-[15px] w-[15px]" strokeWidth={2.4} />
           </button>

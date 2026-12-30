@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { FinderIcon, NotesIcon, SettingsIcon, SafariIcon } from "@/components/icons/AppIcons";
 import { APP_LIST, LINKS, openLink, type AppId } from "./apps";
-import { PROJECTS } from "./data";
+import { PRICING, PROJECTS } from "./data";
 import { NOTES } from "./notes";
 import { nextWallpaper, toggleDark } from "./preferences";
 
@@ -49,9 +49,24 @@ export function buildIndex(open: (id: AppId, param?: string) => void): SearchRes
       keywords: "social contact",
       run: () => openLink(link.href),
     })),
+    ...PRICING.map((p) => ({
+      id: `price-${p.label}`,
+      title: `${p.label}, ${p.price}`,
+      kind: "Price",
+      Icon: NotesIcon,
+      keywords: "cost price how much quote",
+      run: () => open("notes", "pricing"),
+    })),
     { id: "dark", title: "Toggle Dark Mode", kind: "Action", Icon: SettingsIcon, keywords: "light theme appearance", run: toggleDark },
     { id: "wallpaper", title: "Next Wallpaper", kind: "Action", Icon: SettingsIcon, keywords: "background stars", run: nextWallpaper },
   ];
+}
+
+const SUGGESTED = ["work", "app-messages", "note-pricing", "app-mail", "linkedin"];
+
+/** Shown before anything is typed. */
+export function suggestions(index: SearchResult[]): SearchResult[] {
+  return SUGGESTED.flatMap((id) => index.find((r) => r.id === id) ?? []);
 }
 
 /** Title prefix beats title match beats keyword match. */

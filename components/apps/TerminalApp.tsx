@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { APPS, type AppId } from "@/lib/apps";
+import { APPS, LINKS, openLink, type AppId } from "@/lib/apps";
 import { PRICING, PROJECTS, SOCIAL } from "@/lib/data";
 import { toggleDark } from "@/lib/preferences";
 import { useWindows } from "@/lib/windows";
@@ -16,8 +16,12 @@ ls               list projects
 open <name>      open a project or an app
 pricing          what a site costs
 contact          how to reach me
+linkedin         open my LinkedIn (also: github, telegram, instagram)
+date             what time it is
 theme            switch light / dark
 clear            clear the screen`;
+
+const COMMANDS = ["help", "whoami", "ls", "open", "pricing", "contact", "date", "theme", "clear", ...LINKS.map((l) => l.id)];
 
 export function TerminalApp() {
   const { open } = useWindows();
@@ -27,7 +31,10 @@ export function TerminalApp() {
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => end.current?.scrollIntoView({ block: "nearest" }), [lines]);
+  // Braces matter: newer browsers return a promise here, and React would call it as a cleanup.
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "nearest" });
+  }, [lines]);
 
   const execute = (raw: string): string => {
     const [name, ...rest] = raw.split(/\s+/);
@@ -42,7 +49,7 @@ export function TerminalApp() {
       case "pricing":
         return PRICING.map((p) => `${p.label.padEnd(25)}${p.price}`).join("\n");
       case "contact":
-        return `email      ${SOCIAL.email}\ntelegram   @${SOCIAL.telegram}\ninstagram  @${SOCIAL.instagram}\ngithub     ${SOCIAL.github}`;
+        return `email      ${SOCIAL.email}\ntelegram   @${SOCIAL.telegram}\ninstagram  @${SOCIAL.instagram}\ngithub     ${SOCIAL.github}\nlinkedin   in/${SOCIAL.linkedin}`;
       case "theme":
         toggleDark();
         return "Switched.";
@@ -54,6 +61,16 @@ export function TerminalApp() {
         else if (project) open("safari", project.id);
         else return `open: ${arg}: not found. Try "ls".`;
         return `Opening ${app ? APPS[app].name : project!.name}…`;
+      }
+      case "date":
+        return new Date().toString();
+      case "linkedin":
+      case "github":
+      case "telegram":
+      case "instagram": {
+        const link = LINKS.find((l) => l.id === name.toLowerCase())!;
+        openLink(link.href);
+        return `Opening ${link.name}…`;
       }
       case "sudo":
         return "Nice try.";
@@ -70,8 +87,20 @@ export function TerminalApp() {
     setLines((prev) => [...prev, { command, output: command ? execute(command) : "" }]);
   };
 
+  /** Finishes the command, or the project name after "open". */
+  const complete = () => {
+    const [, lead, word] = value.match(/^(open )?(.*)$/i)!;
+    const options = lead ? [...PROJECTS.map((p) => p.id), ...Object.keys(APPS)] : COMMANDS;
+    const matches = word ? options.filter((o) => o.startsWith(word.toLowerCase())) : [];
+    if (matches.length === 1) setValue(`${lead ?? ""}${matches[0]}${matches[0] === "open" ? " " : ""}`);
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Enter") return submit();
+    if (event.key === "Tab" && value && !event.shiftKey) {
+      event.preventDefault();
+      return complete();
+    }
     if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     event.preventDefault();
     const history = lines.map((l) => l.command).filter(Boolean);

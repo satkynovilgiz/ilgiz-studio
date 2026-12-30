@@ -3,6 +3,7 @@ import { AboutApp } from "./AboutApp";
 import { CalendarApp } from "./CalendarApp";
 import { FinderApp } from "./FinderApp";
 import { MailApp } from "./MailApp";
+import { MessagesApp } from "./MessagesApp";
 import { NotesApp } from "./NotesApp";
 import { PhotosApp } from "./PhotosApp";
 import { SafariApp } from "./SafariApp";
@@ -14,6 +15,7 @@ export function AppContent({ id, param }: { id: AppId; param?: string }) {
     case "finder": return <FinderApp param={param} />;
     case "safari": return <SafariApp param={param} />;
     case "mail": return <MailApp param={param} />;
+    case "messages": return <MessagesApp />;
     case "photos": return <PhotosApp />;
     case "calendar": return <CalendarApp />;
     case "notes": return <NotesApp param={param} />;

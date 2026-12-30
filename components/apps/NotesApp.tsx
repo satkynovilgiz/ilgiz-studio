@@ -13,7 +13,7 @@ export function NotesApp({ param = "about" }: { param?: string }) {
   return (
     <div className="@container h-full">
       <div className="flex h-full">
-        <aside data-drag className="hidden w-[240px] shrink-0 border-r border-line bg-sidebar px-2.5 pt-[52px] backdrop-blur-2xl @2xl:block">
+        <aside data-drag className="hidden w-[240px] shrink-0 border-r border-line bg-sidebar px-2.5 pt-[var(--aside-top,14px)] backdrop-blur-2xl @2xl:block">
           <ul>
             {NOTES.map((n) => (
               <li key={n.id}>

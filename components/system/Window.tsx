@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { APPS } from "@/lib/apps";
 import { useViewport } from "@/lib/use-viewport";
-import { useWindows, type WindowState } from "@/lib/windows";
+import { useWindows, type Tile, type WindowState } from "@/lib/windows";
 import { TrafficLights } from "./TrafficLights";
 
 export const MENU_BAR = 28;
@@ -42,10 +43,18 @@ function fit(rect: Rect, vp: { w: number; h: number }): Rect {
   };
 }
 
+/** Where a tiled or zoomed window sits, clear of the menu bar and Dock. */
+function placed(place: Tile | "full", vp: { w: number; h: number }): Rect {
+  const h = vp.h - MENU_BAR - DOCK_SPACE;
+  if (place === "full") return { x: 0, y: MENU_BAR, w: vp.w, h };
+  const w = Math.floor(vp.w / 2) - 12;
+  return { x: place === "left" ? 8 : vp.w - w - 8, y: MENU_BAR + 8, w, h: h - 8 };
+}
+
 export function Window({ win, z, children }: { win: WindowState; z: number; children: ReactNode }) {
   const app = APPS[win.id];
   const vp = useViewport();
-  const { active, focus, close, minimize, toggleMaximize } = useWindows();
+  const { active, focus, close, minimize, toggleMaximize, setTile } = useWindows();
   const ref = useRef<HTMLDivElement>(null);
   const isActive = active === win.id;
 
@@ -56,7 +65,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     return {
       w,
       h,
-      x: Math.max(16, (vp.w - w) / 2 - 40) + shift,
+      x: Math.min(vp.w - w - 12, Math.max(16, (vp.w - w) / 2 - 40) + shift),
       // Cascade downwards only as far as the Dock.
       y: Math.min(
         vp.h - DOCK_SPACE - h,
@@ -65,10 +74,13 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     };
   });
   const [moving, setMoving] = useState(false);
+  const [snap, setSnap] = useState<Tile | "full" | null>(null);
 
   const shown = win.maximized
-    ? { x: 0, y: MENU_BAR, w: vp.w, h: vp.h - MENU_BAR - DOCK_SPACE }
-    : fit(rect, vp);
+    ? placed("full", vp)
+    : win.tile
+      ? placed(win.tile, vp)
+      : fit(rect, vp);
 
   // Move keyboard focus into the window when it comes to the front.
   useEffect(() => {
@@ -77,15 +89,24 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     }
   }, [isActive]);
 
-  const track = (event: PointerEvent, update: (dx: number, dy: number) => Rect) => {
+  /** The screen edge under the pointer, if dropping there would place the window. */
+  const edgeAt = (e: { clientX: number; clientY: number }): Tile | "full" | null =>
+    e.clientX <= 6 ? "left" : e.clientX >= vp.w - 6 ? "right" : e.clientY <= MENU_BAR - 6 ? "full" : null;
+
+  const track = (event: PointerEvent, update: (dx: number, dy: number) => Rect, snaps = false) => {
     if (event.button !== 0) return;
     const { clientX, clientY } = event;
     const move = (e: globalThis.PointerEvent) => {
       setMoving(true);
       setRect(update(e.clientX - clientX, e.clientY - clientY));
+      if (snaps) setSnap(edgeAt(e));
     };
-    const stop = () => {
+    const stop = (e: globalThis.PointerEvent) => {
       setMoving(false);
+      setSnap(null);
+      const edge = snaps && e.type === "pointerup" && Math.hypot(e.clientX - clientX, e.clientY - clientY) > 4 ? edgeAt(e) : null;
+      if (edge === "full") toggleMaximize(win.id);
+      else if (edge) setTile(win.id, edge);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", stop);
       window.removeEventListener("pointercancel", stop);
@@ -104,8 +125,12 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
   const onPointerDown = (event: PointerEvent) => {
     focus(win.id);
     if (win.maximized || !inTitleBar(event.target)) return;
-    const start = shown;
-    track(event, (dx, dy) => fit({ ...start, x: start.x + dx, y: start.y + dy }, vp));
+    // Dragging a tiled window gives it back its own size, under the pointer.
+    const start = win.tile ? { ...fit(rect, vp), x: event.clientX - rect.w / 2, y: shown.y } : shown;
+    track(event, (dx, dy) => {
+      if (win.tile && Math.hypot(dx, dy) > 4) setTile(win.id, null);
+      return fit({ ...start, x: start.x + dx, y: start.y + dy }, vp);
+    }, true);
   };
 
   const startResize = (event: PointerEvent, edge: Edge) => {
@@ -113,6 +138,10 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     event.preventDefault();
     focus(win.id);
     const s = shown;
+    if (win.tile) {
+      setRect(s);
+      setTile(win.id, null);
+    }
     track(event, (dx, dy) => {
       const next = { ...s };
       if (edge.includes("e")) next.w = Math.max(app.minWidth, s.w + dx);
@@ -136,6 +165,8 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     return { x: cx - (shown.x + shown.w / 2), y: vp.h - 40 - (shown.y + shown.h / 2) };
   };
 
+  const target = snap && placed(snap, vp);
+
   return (
     <motion.div
       ref={ref}
@@ -156,7 +187,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
       onPointerDown={onPointerDown}
       onDoubleClick={(event) => inTitleBar(event.target) && toggleMaximize(win.id)}
       style={{ left: shown.x, top: shown.y, width: shown.w, height: shown.h, zIndex: 100 + z }}
-      className={`group/window fixed rounded-[14px] outline-none [--lights:92px] ${
+      className={`group/window fixed rounded-[18px] outline-none [--aside-top:50px] [--lights:92px] ${
         moving ? "" : "transition-[left,top,width,height] duration-300 ease-out"
       } ${
         isActive
@@ -164,16 +195,25 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
           : "shadow-[0_0_0_0.5px_rgba(0,0,0,0.3),0_12px_32px_rgba(0,0,0,0.3)]"
       }`}
     >
-      <div className={`h-full overflow-hidden rounded-[14px] text-ink ${moving ? "select-none" : ""}`}>
+      <div className={`h-full overflow-hidden rounded-[18px] text-ink ${moving ? "select-none" : ""}`}>
         {children}
       </div>
-      <div className="pointer-events-none absolute inset-0 rounded-[14px] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.22)]" />
+      <div className="pointer-events-none absolute inset-0 rounded-[18px] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.22)]" />
       <TrafficLights
         active={isActive}
         onClose={() => close(win.id)}
         onMinimize={() => minimize(win.id)}
         onZoom={() => toggleMaximize(win.id)}
       />
+      {target &&
+        createPortal(
+          <div
+            aria-hidden
+            className="glass pointer-events-none fixed z-[99] rounded-[18px]"
+            style={{ left: target.x, top: target.y, width: target.w, height: target.h }}
+          />,
+          document.querySelector("main")!
+        )}
       {!win.maximized &&
         (Object.keys(EDGES) as Edge[]).map((edge) => (
           <div
