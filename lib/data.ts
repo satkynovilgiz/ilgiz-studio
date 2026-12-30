@@ -10,7 +10,7 @@ import type {
 export const SOCIAL = {
   telegram: "ilgizsatkynov",
   instagram: "ilgizsatkynov",
-  github: "ilgizsatkynov",
+  github: "satkynovilgiz",
   email: "satkynovilgiz2008@gmail.com",
 };
 
