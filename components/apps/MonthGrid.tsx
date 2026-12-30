@@ -1,0 +1,71 @@
+interface Props {
+  month: Date;
+  today: Date;
+  compact?: boolean;
+  onPick?: (date: Date) => void;
+}
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+export function MonthGrid({ month, today, compact, onPick }: Props) {
+  const year = month.getFullYear();
+  const index = month.getMonth();
+  const lead = new Date(year, index, 1).getDay();
+  const count = new Date(year, index + 1, 0).getDate();
+  const isToday = (d: Date) => d.toDateString() === today.toDateString();
+
+  if (compact) {
+    return (
+      <span className="mt-1 grid flex-1 grid-cols-7 place-items-center text-[10px] font-medium">
+        {WEEKDAYS.map((d) => <span key={d} className="opacity-55">{d[0]}</span>)}
+        {Array.from({ length: lead }, (_, i) => <span key={`x${i}`} />)}
+        {Array.from({ length: count }, (_, i) => (
+          <span
+            key={i}
+            className={`flex h-[17px] w-[17px] items-center justify-center rounded-full ${
+              isToday(new Date(year, index, i + 1)) ? "bg-[#e5342f] font-bold text-white" : ""
+            }`}
+          >
+            {i + 1}
+          </span>
+        ))}
+      </span>
+    );
+  }
+
+  const weeks = Math.ceil((lead + count) / 7);
+  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="grid grid-cols-7 border-b border-line pb-1.5 text-right text-[12px] text-ink-2">
+        {WEEKDAYS.map((d) => <span key={d} className="pr-2">{d}</span>)}
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-7" style={{ gridTemplateRows: `repeat(${weeks}, minmax(0, 1fr))` }}>
+        {Array.from({ length: weeks * 7 }, (_, i) => {
+          const date = new Date(year, index, i - lead + 1);
+          const outside = date.getMonth() !== index;
+          const weekend = i % 7 === 0 || i % 7 === 6;
+          return (
+            <button
+              key={i}
+              disabled={date < midnight}
+              aria-label={date.toLocaleDateString("en-US", { dateStyle: "full" })}
+              aria-current={isToday(date) ? "date" : undefined}
+              onClick={() => onPick?.(date)}
+              className={`group flex flex-col items-end border-b border-r border-line p-1.5 text-[13px] enabled:hover:bg-fill ${
+                weekend ? "bg-fill/40" : ""
+              } ${outside || date < midnight ? "text-ink-2/60" : ""}`}
+            >
+              <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${isToday(date) ? "bg-[#e5342f] font-semibold text-white" : ""}`}>
+                {date.getDate()}
+              </span>
+              <span className="mt-auto hidden w-full truncate rounded bg-accent px-1.5 py-0.5 text-left text-[11px] text-white group-enabled:group-hover:block group-focus-visible:block">
+                Book a call
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
