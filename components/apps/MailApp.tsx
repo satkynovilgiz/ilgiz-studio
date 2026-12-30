@@ -62,8 +62,8 @@ export function MailApp({ param = "" }: { param?: string }) {
         placeholder="What are you building, and when do you need it live?"
         className="thin-scrollbar min-h-24 flex-1 resize-none bg-transparent px-5 py-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-2/80"
       />
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line bg-chrome px-5 py-3 text-[13px]">
-        <span className="text-ink-2">I usually reply within a day. Prefer chat?</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-line bg-chrome px-5 py-3 text-[13px]">
+        <span className="w-full text-ink-2 @xl:w-auto">I usually reply within a day. Prefer chat?</span>
         {LINKS.filter((link) => link.id !== "github").map(({ id, name, Icon, href }) => (
           <button key={id} type="button" onClick={() => openLink(href)} className="flex items-center gap-1.5 font-medium active:opacity-70">
             <span className="h-5 w-5"><Icon /></span>
