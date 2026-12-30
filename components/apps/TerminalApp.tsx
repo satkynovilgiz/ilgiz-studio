@@ -27,7 +27,10 @@ export function TerminalApp() {
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => end.current?.scrollIntoView({ block: "nearest" }), [lines]);
+  // Braces matter: newer browsers return a promise here, and React would call it as a cleanup.
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "nearest" });
+  }, [lines]);
 
   const execute = (raw: string): string => {
     const [name, ...rest] = raw.split(/\s+/);
