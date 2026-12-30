@@ -58,7 +58,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
                     aria-label={a.name}
                     title={a.name}
                     onClick={() => setPreferences({ accent: a.value })}
-                    className={`h-[22px] w-[22px] rounded-full ${prefs.accent === a.value ? `ring-2 ${ring}` : ""}`}
+                    className={`h-[22px] w-[22px] rounded-full pointer-coarse:h-7 pointer-coarse:w-7 ${prefs.accent === a.value ? `ring-2 ${ring}` : ""}`}
                     style={{ background: a.value }}
                   />
                 ))}
