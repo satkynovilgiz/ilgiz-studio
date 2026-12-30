@@ -94,16 +94,23 @@ export function PhotosApp() {
       </Toolbar>
       <Chips items={nav} />
       {photo ? (
-        <div
-          className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black/90 p-4"
+        <motion.div
+          key={photo.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.18 }}
+          onPanEnd={(_, info) => {
+            if (Math.abs(info.offset.x) > 50 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) step(info.offset.x < 0 ? 1 : -1);
+          }}
+          className="flex min-h-0 flex-1 touch-pan-y items-center justify-center overflow-hidden bg-black/90 p-4"
         >
           {photo.project ? (
             <div className="w-full max-w-4xl overflow-hidden rounded-lg"><ProjectArt project={photo.project} /></div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={photo.full} alt={photo.title} className="max-h-full max-w-full rounded-lg object-contain" />
+            <img src={photo.full} alt={photo.title} draggable={false} className="max-h-full max-w-full rounded-lg object-contain" />
           )}
-        </div>
+        </motion.div>
       ) : (
         <ul className="thin-scrollbar grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-1 overflow-y-auto p-1 @xl:grid-cols-3 @4xl:grid-cols-4">
           {photos.map((p, i) => (
