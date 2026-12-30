@@ -23,7 +23,7 @@ export function Spotlight() {
   };
 
   return (
-    <div className="fixed inset-0 z-[1200] flex justify-center px-4 pt-[max(18vh,72px)]" onPointerDown={() => setOverlay(null)}>
+    <div className="fixed inset-0 z-[1200] flex justify-center px-4 pt-[max(18vh,72px)] short:pt-3" onPointerDown={() => setOverlay(null)}>
       <motion.div
         role="dialog"
         aria-label="Spotlight search"
@@ -62,7 +62,7 @@ export function Spotlight() {
           />
         </label>
         {query.trim() && (
-          <ul id="spotlight-results" role="listbox" aria-label="Results" className="border-t border-line p-2">
+          <ul id="spotlight-results" role="listbox" aria-label="Results" className="thin-scrollbar max-h-[min(400px,48dvh)] overflow-y-auto border-t border-line p-2">
             {results.map((result, i) => (
               <li
                 key={result.id}
