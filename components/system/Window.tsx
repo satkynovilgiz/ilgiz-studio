@@ -187,7 +187,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
       onPointerDown={onPointerDown}
       onDoubleClick={(event) => inTitleBar(event.target) && toggleMaximize(win.id)}
       style={{ left: shown.x, top: shown.y, width: shown.w, height: shown.h, zIndex: 100 + z }}
-      className={`group/window fixed rounded-[14px] outline-none [--aside-top:50px] [--lights:92px] ${
+      className={`group/window fixed rounded-[18px] outline-none [--aside-top:50px] [--lights:92px] ${
         moving ? "" : "transition-[left,top,width,height] duration-300 ease-out"
       } ${
         isActive
@@ -195,10 +195,10 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
           : "shadow-[0_0_0_0.5px_rgba(0,0,0,0.3),0_12px_32px_rgba(0,0,0,0.3)]"
       }`}
     >
-      <div className={`h-full overflow-hidden rounded-[14px] text-ink ${moving ? "select-none" : ""}`}>
+      <div className={`h-full overflow-hidden rounded-[18px] text-ink ${moving ? "select-none" : ""}`}>
         {children}
       </div>
-      <div className="pointer-events-none absolute inset-0 rounded-[14px] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.22)]" />
+      <div className="pointer-events-none absolute inset-0 rounded-[18px] dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.22)]" />
       <TrafficLights
         active={isActive}
         onClose={() => close(win.id)}
