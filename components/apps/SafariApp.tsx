@@ -79,7 +79,7 @@ function StartPage({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <div className="mx-auto max-w-3xl px-6 py-8">
       <h2 className="text-[20px] font-bold">Favorites</h2>
-      <ul className="mt-4 flex gap-6">
+      <ul className="mt-4 flex gap-4 @md:gap-6">
         {LINKS.map(({ id, name, Icon, href }) => (
           <li key={id}>
             <button onClick={() => openLink(href)} className="flex flex-col items-center gap-2 text-[12px] active:opacity-70">
