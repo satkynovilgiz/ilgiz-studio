@@ -56,7 +56,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     return {
       w,
       h,
-      x: Math.max(16, (vp.w - w) / 2 - 40) + shift,
+      x: Math.min(vp.w - w - 12, Math.max(16, (vp.w - w) / 2 - 40) + shift),
       // Cascade downwards only as far as the Dock.
       y: Math.min(
         vp.h - DOCK_SPACE - h,
