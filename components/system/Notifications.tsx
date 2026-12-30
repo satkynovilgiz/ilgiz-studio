@@ -46,7 +46,7 @@ export function Notifications() {
             className="glass pointer-events-auto flex items-center gap-3 rounded-[22px] p-3 text-[13px] text-ink"
           >
             <span className="h-10 w-10 shrink-0"><AboutIcon /></span>
-            <span className="min-w-0 flex-1 leading-snug">
+            <span className="min-w-0 flex-1 leading-snug [overflow-wrap:anywhere]">
               <span className="block font-semibold">{notice.title}</span>
               {notice.body}
             </span>

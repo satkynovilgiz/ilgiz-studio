@@ -17,7 +17,7 @@ export function MailApp({ param = "" }: { param?: string }) {
     const query = new URLSearchParams({ subject: subject || "New project", body });
     // mailto needs %20; URLSearchParams writes spaces as "+".
     window.location.href = `mailto:${SOCIAL.email}?${query.toString().replaceAll("+", "%20")}`;
-    notify("Mail", "Your message is ready in your email app. Press send there.");
+    notify("Mail", `Finish sending in your email app. Nothing opened? Write to ${SOCIAL.email}`);
   };
 
   const copy = async () => {
