@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { APPS, type AppId } from "@/lib/apps";
+import { APPS, LINKS, openLink, type AppId } from "@/lib/apps";
 import { PRICING, PROJECTS, SOCIAL } from "@/lib/data";
 import { toggleDark } from "@/lib/preferences";
 import { useWindows } from "@/lib/windows";
@@ -16,6 +16,8 @@ ls               list projects
 open <name>      open a project or an app
 pricing          what a site costs
 contact          how to reach me
+linkedin         open my LinkedIn (also: github, telegram, instagram)
+date             what time it is
 theme            switch light / dark
 clear            clear the screen`;
 
@@ -57,6 +59,16 @@ export function TerminalApp() {
         else if (project) open("safari", project.id);
         else return `open: ${arg}: not found. Try "ls".`;
         return `Opening ${app ? APPS[app].name : project!.name}…`;
+      }
+      case "date":
+        return new Date().toString();
+      case "linkedin":
+      case "github":
+      case "telegram":
+      case "instagram": {
+        const link = LINKS.find((l) => l.id === name.toLowerCase())!;
+        openLink(link.href);
+        return `Opening ${link.name}…`;
       }
       case "sudo":
         return "Nice try.";
