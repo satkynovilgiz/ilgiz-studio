@@ -16,7 +16,7 @@ import { Menu, type MenuEntry } from "./Menu";
 export function MenuBar() {
   const now = useNow();
   const router = useRouter();
-  const { windows, active, open, close, closeAll, focus, minimize, toggleMaximize } = useWindows();
+  const { windows, active, open, close, closeAll, focus, minimize, toggleMaximize, setTile } = useWindows();
   const { overlay, setOverlay } = useSystem();
   const [menu, setMenu] = useState<string | null>(null);
 
@@ -72,6 +72,9 @@ export function MenuBar() {
     Window: [
       { label: "Minimize", disabled: noWindow, run: () => active && minimize(active) },
       { label: "Zoom", disabled: noWindow, run: () => active && toggleMaximize(active) },
+      "divider",
+      { label: "Move to Left Side of Screen", disabled: noWindow, run: () => active && setTile(active, "left") },
+      { label: "Move to Right Side of Screen", disabled: noWindow, run: () => active && setTile(active, "right") },
       ...(windows.length ? ["divider" as const] : []),
       ...[...windows]
         .sort((a, b) => a.slot - b.slot)

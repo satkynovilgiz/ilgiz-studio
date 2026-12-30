@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 import { motion } from "framer-motion";
 import { APPS } from "@/lib/apps";
 import { useViewport } from "@/lib/use-viewport";
-import { useWindows, type WindowState } from "@/lib/windows";
+import { useWindows, type Tile, type WindowState } from "@/lib/windows";
 import { TrafficLights } from "./TrafficLights";
 
 export const MENU_BAR = 28;
@@ -42,10 +42,18 @@ function fit(rect: Rect, vp: { w: number; h: number }): Rect {
   };
 }
 
+/** Where a tiled or zoomed window sits, clear of the menu bar and Dock. */
+function placed(place: Tile | "full", vp: { w: number; h: number }): Rect {
+  const h = vp.h - MENU_BAR - DOCK_SPACE;
+  if (place === "full") return { x: 0, y: MENU_BAR, w: vp.w, h };
+  const w = Math.floor(vp.w / 2) - 12;
+  return { x: place === "left" ? 8 : vp.w - w - 8, y: MENU_BAR + 8, w, h: h - 8 };
+}
+
 export function Window({ win, z, children }: { win: WindowState; z: number; children: ReactNode }) {
   const app = APPS[win.id];
   const vp = useViewport();
-  const { active, focus, close, minimize, toggleMaximize } = useWindows();
+  const { active, focus, close, minimize, toggleMaximize, setTile } = useWindows();
   const ref = useRef<HTMLDivElement>(null);
   const isActive = active === win.id;
 
@@ -67,8 +75,10 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
   const [moving, setMoving] = useState(false);
 
   const shown = win.maximized
-    ? { x: 0, y: MENU_BAR, w: vp.w, h: vp.h - MENU_BAR - DOCK_SPACE }
-    : fit(rect, vp);
+    ? placed("full", vp)
+    : win.tile
+      ? placed(win.tile, vp)
+      : fit(rect, vp);
 
   // Move keyboard focus into the window when it comes to the front.
   useEffect(() => {
@@ -104,8 +114,12 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
   const onPointerDown = (event: PointerEvent) => {
     focus(win.id);
     if (win.maximized || !inTitleBar(event.target)) return;
-    const start = shown;
-    track(event, (dx, dy) => fit({ ...start, x: start.x + dx, y: start.y + dy }, vp));
+    // Dragging a tiled window gives it back its own size, under the pointer.
+    const start = win.tile ? { ...fit(rect, vp), x: event.clientX - rect.w / 2, y: shown.y } : shown;
+    track(event, (dx, dy) => {
+      if (win.tile && Math.hypot(dx, dy) > 4) setTile(win.id, null);
+      return fit({ ...start, x: start.x + dx, y: start.y + dy }, vp);
+    });
   };
 
   const startResize = (event: PointerEvent, edge: Edge) => {
@@ -113,6 +127,10 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     event.preventDefault();
     focus(win.id);
     const s = shown;
+    if (win.tile) {
+      setRect(s);
+      setTile(win.id, null);
+    }
     track(event, (dx, dy) => {
       const next = { ...s };
       if (edge.includes("e")) next.w = Math.max(app.minWidth, s.w + dx);
