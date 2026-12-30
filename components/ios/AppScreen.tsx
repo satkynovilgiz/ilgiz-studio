@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { APPS, type AppId } from "@/lib/apps";
 import { useWindows } from "@/lib/windows";
 
-/** Full-screen app on phones. Swipe the bottom bar up, or tap it, to go home. */
+/** Full-screen app on phones and iPads. Swipe the bottom bar up, or tap it, to go home. */
 export function AppScreen({ id, children }: { id: AppId; children: ReactNode }) {
   const { closeAll } = useWindows();
   return (

@@ -82,7 +82,7 @@ export function Dock() {
       onPointerMove={(event) => event.pointerType === "mouse" && mouseX.set(event.clientX)}
       onPointerLeave={() => mouseX.set(Infinity)}
       style={{ height: size + 18 }}
-      className="glass fixed bottom-1.5 left-1/2 z-[1000] hidden -translate-x-1/2 items-end gap-2 rounded-[24px] px-2.5 pb-[11px] md:flex"
+      className="glass fixed bottom-1.5 left-1/2 z-[1000] hidden -translate-x-1/2 items-end gap-2 rounded-[24px] px-2.5 pb-[11px] mac:flex"
     >
       <DockItem {...shared} id="finder" label="Finder" Icon={APPS.finder.Icon} running={windows.some((x) => x.id === "finder")} onOpen={() => open("finder")} />
       <DockItem {...shared} id="launchpad" label="Launchpad" Icon={LaunchpadIcon} running={false} onOpen={() => setOverlay(overlay === "launchpad" ? null : "launchpad")} />

@@ -90,7 +90,7 @@ export function MenuBar() {
   return (
     <>
       {menu && <div className="fixed inset-0 z-[1090]" onPointerDown={() => setMenu(null)} />}
-      <header className="fixed inset-x-0 top-0 z-[1100] hidden h-7 items-center justify-between px-2 text-[13px] text-white [text-shadow:0_0_3px_rgba(0,0,0,0.35)] md:flex">
+      <header className="fixed inset-x-0 top-0 z-[1100] hidden h-7 items-center justify-between px-2 text-[13px] text-white [text-shadow:0_0_3px_rgba(0,0,0,0.35)] mac:flex">
         {/* Blur sits on its own layer: on the header it would stop the menus from blurring. */}
         <div className="absolute inset-0 -z-10 bg-black/20 backdrop-blur-2xl backdrop-saturate-150" />
         <nav aria-label="Menu bar" className="flex items-center">

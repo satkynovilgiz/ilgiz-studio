@@ -3,7 +3,7 @@
 import { AnimatePresence } from "framer-motion";
 import { AppContent } from "@/components/apps/AppContent";
 import { AppScreen } from "@/components/ios/AppScreen";
-import { useMediaQuery } from "@/lib/use-media-query";
+import { useIsMac } from "@/lib/use-is-mac";
 import { APPS } from "@/lib/apps";
 import { useWindows } from "@/lib/windows";
 import { AppBoundary } from "./AppBoundary";
@@ -11,9 +11,9 @@ import { Window } from "./Window";
 
 export function WindowLayer() {
   const { windows, active } = useWindows();
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const isMac = useIsMac();
 
-  if (!isDesktop) {
+  if (!isMac) {
     const top = windows.find((w) => w.id === active);
     return (
       <AnimatePresence>

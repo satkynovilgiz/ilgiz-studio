@@ -23,7 +23,7 @@ export function Notifications() {
       } catch {
         // Storage unavailable: greet anyway.
       }
-      const touch = window.matchMedia("(max-width: 767px)").matches;
+      const touch = !window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
       notify(
         "Welcome to ILGIZ.STUDIO",
         touch ? "Tap an app to look around." : "Double-click a folder, or press ⌘K / Ctrl K to search.",

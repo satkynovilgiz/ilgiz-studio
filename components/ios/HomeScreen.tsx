@@ -26,7 +26,7 @@ export function HomeScreen() {
   const [linkedin, telegram, instagram, github] = LINKS;
 
   return (
-    <div className="absolute inset-0 flex flex-col pt-[max(env(safe-area-inset-top),16px)] md:hidden">
+    <div className="absolute inset-0 flex flex-col pt-[max(env(safe-area-inset-top),16px)] mac:hidden">
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 [scrollbar-width:none]">
         <ProfileWidget />
         <div className="mt-4 grid grid-cols-2 gap-4">

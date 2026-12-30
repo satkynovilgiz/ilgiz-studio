@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Windows need a mouse. Phones and iPads get the home screen, whatever their size. */
+@custom-variant mac (@media (min-width: 768px) and (pointer: fine));
 
 :root {
   color-scheme: light;
