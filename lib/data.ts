@@ -1,6 +1,5 @@
 import type {
   AboutRow,
-  ContactLink,
   PricingItem,
   Project,
   ProcessStep,
@@ -17,7 +16,6 @@ export const SOCIAL = {
 export const TELEGRAM_URL = `https://t.me/${SOCIAL.telegram}`;
 export const GITHUB_URL = `https://github.com/${SOCIAL.github}`;
 export const INSTAGRAM_URL = `https://instagram.com/${SOCIAL.instagram}`;
-export const EMAIL_URL = `mailto:${SOCIAL.email}`;
 
 export const PROJECTS: Project[] = [
   {
@@ -26,8 +24,7 @@ export const PROJECTS: Project[] = [
     domain: "aurora-cosmetics.com",
     description: "E-commerce storefront for an indie skincare brand.",
     category: "E-commerce",
-    tags: ["Design", "code"],
-    gradient: "from-rose-300 via-fuchsia-300 to-indigo-300",
+    tags: ["Design", "Code"],
   },
   {
     id: "north-coffee",
@@ -35,8 +32,7 @@ export const PROJECTS: Project[] = [
     domain: "northcoffee.co",
     description: "Brand site and online ordering for a specialty roaster.",
     category: "Brands",
-    tags: ["Design", "code", "CMS"],
-    gradient: "from-amber-300 via-orange-300 to-red-300",
+    tags: ["Design", "Code", "CMS"],
   },
   {
     id: "fieldnote",
@@ -44,8 +40,7 @@ export const PROJECTS: Project[] = [
     domain: "fieldnote.app",
     description: "Marketing site for a minimalist journaling app.",
     category: "Brands",
-    tags: ["Design", "code"],
-    gradient: "from-emerald-300 via-teal-300 to-cyan-300",
+    tags: ["Design", "Code"],
   },
   {
     id: "loop-studio",
@@ -53,8 +48,7 @@ export const PROJECTS: Project[] = [
     domain: "loop.studio",
     description: "Portfolio and shop for an independent motion designer.",
     category: "E-commerce",
-    tags: ["Design", "code", "Animation"],
-    gradient: "from-violet-300 via-purple-300 to-pink-300",
+    tags: ["Design", "Code", "Animation"],
   },
   {
     id: "glass-desk",
@@ -62,8 +56,7 @@ export const PROJECTS: Project[] = [
     domain: "glassdesk.io",
     description: "Interactive playground exploring window-manager UI patterns.",
     category: "Experiments",
-    tags: ["Prototype", "motion"],
-    gradient: "from-sky-300 via-blue-300 to-indigo-300",
+    tags: ["Prototype", "Motion"],
   },
   {
     id: "quiet-hours",
@@ -71,34 +64,28 @@ export const PROJECTS: Project[] = [
     domain: "quiethours.co",
     description: "Landing page and waitlist for a focus-timer product.",
     category: "Brands",
-    tags: ["Design", "code"],
-    gradient: "from-lime-300 via-green-300 to-emerald-300",
+    tags: ["Design", "Code"],
   },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    number: "01",
     title: "Briefing",
     description: "We talk through goals, audience, and what success looks like.",
   },
   {
-    number: "02",
     title: "Structure",
     description: "I map the site's structure and content before any visuals.",
   },
   {
-    number: "03",
     title: "Concept",
     description: "A visual direction takes shape, tuned to your brand.",
   },
   {
-    number: "04",
     title: "Development",
     description: "The design gets built into a fast, responsive, real site.",
   },
   {
-    number: "05",
     title: "Launch",
     description: "We ship it, test it live, and hand over everything you need.",
   },
@@ -121,8 +108,7 @@ export const ABOUT_ROWS: AboutRow[] = [
   { label: "Memory", value: "Too many ideas" },
 ];
 
-export const CONTACT_LINKS: ContactLink[] = [
-  { id: "telegram", label: "Telegram", value: `@${SOCIAL.telegram}`, href: TELEGRAM_URL },
-  { id: "instagram", label: "Instagram", value: `@${SOCIAL.instagram}`, href: INSTAGRAM_URL },
-  { id: "email", label: "Email", value: SOCIAL.email, href: EMAIL_URL },
+export const ABOUT_TEXT = [
+  "I design and build sites end to end, from the first sketch of a structure to the deployed, working product.",
+  "I care about sites that load fast, feel considered, and actually help the business behind them. No templates dressed up as custom work and no half-finished handoffs, just a site you can point people to and be proud of.",
 ];

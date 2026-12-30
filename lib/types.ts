@@ -1,5 +1,3 @@
-export type WindowId = "about" | "work" | "process" | "contact";
-
 export type ProjectCategory = "Brands" | "E-commerce" | "Experiments";
 
 export interface Project {
@@ -9,7 +7,6 @@ export interface Project {
   description: string;
   category: ProjectCategory;
   tags: string[];
-  gradient: string;
 }
 
 export interface PricingItem {
@@ -18,7 +15,6 @@ export interface PricingItem {
 }
 
 export interface ProcessStep {
-  number: string;
   title: string;
   description: string;
 }
@@ -26,11 +22,4 @@ export interface ProcessStep {
 export interface AboutRow {
   label: string;
   value: string;
-}
-
-export interface ContactLink {
-  id: "telegram" | "instagram" | "email";
-  label: string;
-  value: string;
-  href: string;
 }

@@ -1,25 +1,21 @@
-import { MenuBar } from "@/components/desktop/MenuBar";
-import { Dock } from "@/components/desktop/Dock";
-import { DesktopHero } from "@/components/desktop/DesktopHero";
-import { Wallpaper } from "@/components/desktop/Wallpaper";
-import { MobileHome } from "@/components/mobile/MobileHome";
-import { WindowsBackdrop } from "@/components/windows/WindowsBackdrop";
-import { WindowsLayer } from "@/components/windows/WindowsLayer";
+import { HomeScreen } from "@/components/ios/HomeScreen";
+import { Desktop } from "@/components/system/Desktop";
+import { Dock } from "@/components/system/Dock";
+import { MenuBar } from "@/components/system/MenuBar";
+import { Overlays } from "@/components/system/Overlays";
+import { Wallpaper } from "@/components/system/Wallpaper";
+import { WindowLayer } from "@/components/system/WindowLayer";
 
 export default function Home() {
   return (
-    <main className="relative h-screen w-full overflow-hidden">
+    <main className="relative isolate h-dvh w-full overflow-hidden">
       <Wallpaper />
       <MenuBar />
-
-      <div className="relative h-full w-full md:pt-9">
-        <DesktopHero />
-        <MobileHome />
-      </div>
-
+      <Desktop />
+      <HomeScreen />
+      <WindowLayer />
       <Dock />
-      <WindowsBackdrop />
-      <WindowsLayer />
+      <Overlays />
     </main>
   );
 }
