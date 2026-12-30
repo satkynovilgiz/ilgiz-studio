@@ -1,0 +1,28 @@
+"use client";
+
+import { ABOUT_ROWS } from "@/lib/data";
+import { useWindows } from "@/lib/windows";
+
+export function AboutApp() {
+  const { open } = useWindows();
+  return (
+    <div data-drag className="thin-scrollbar flex h-full flex-col items-center overflow-y-auto bg-chrome px-7 pb-6 pt-12 text-center">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/ilgiz.webp" alt="Ilgiz Satkynov" width={132} height={132} draggable={false} className="h-[132px] w-[132px] shrink-0 rounded-full object-cover shadow-lg" />
+      <h2 className="mt-4 text-[26px] font-bold tracking-tight">Ilgiz Satkynov</h2>
+      <p className="text-[13px] text-ink-2">Web Designer &amp; Developer</p>
+      <dl className="mt-5 w-full space-y-2 text-[13px]">
+        {ABOUT_ROWS.map((row) => (
+          <div key={row.label} className="grid grid-cols-[42%_1fr] gap-3">
+            <dt className="text-right font-medium">{row.label}</dt>
+            <dd className="text-left text-ink-2">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <button onClick={() => open("notes", "about")} className="mt-6 rounded-full bg-fill px-5 py-2 text-[13px] font-medium active:opacity-70">
+        More Info…
+      </button>
+      <p className="mt-auto pt-5 text-[11px] text-ink-2">© 2026 ILGIZ.STUDIO</p>
+    </div>
+  );
+}
