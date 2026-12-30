@@ -54,6 +54,13 @@ export function buildIndex(open: (id: AppId, param?: string) => void): SearchRes
   ];
 }
 
+const SUGGESTED = ["work", "app-messages", "note-pricing", "app-mail", "linkedin"];
+
+/** Shown before anything is typed. */
+export function suggestions(index: SearchResult[]): SearchResult[] {
+  return SUGGESTED.flatMap((id) => index.find((r) => r.id === id) ?? []);
+}
+
 /** Title prefix beats title match beats keyword match. */
 export function search(index: SearchResult[], query: string): SearchResult[] {
   const q = query.trim().toLowerCase();
