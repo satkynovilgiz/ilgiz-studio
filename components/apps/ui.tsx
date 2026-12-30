@@ -68,7 +68,7 @@ export function Chips({ items }: { items: NavItem[] }) {
           key={item.label}
           onClick={item.onClick}
           aria-current={item.active ? "true" : undefined}
-          className={`h-8 shrink-0 rounded-full px-3.5 font-medium ${item.active ? "bg-accent text-white" : "bg-fill"}`}
+          className={`h-8 shrink-0 rounded-full px-3.5 font-medium pointer-coarse:h-9 ${item.active ? "bg-accent text-white" : "bg-fill"}`}
         >
           {item.label}
         </button>
@@ -83,12 +83,14 @@ export function IconButton({
   active,
   disabled,
   onClick,
+  className = "",
 }: {
   label: string;
   Icon: ComponentType<{ className?: string }>;
   active?: boolean;
   disabled?: boolean;
   onClick: () => void;
+  className?: string;
 }) {
   return (
     <button
@@ -97,7 +99,7 @@ export function IconButton({
       aria-pressed={active}
       disabled={disabled}
       onClick={onClick}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-fill disabled:opacity-30 ${active ? "bg-fill" : ""}`}
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg enabled:hover:bg-fill enabled:active:scale-95 disabled:opacity-30 pointer-coarse:h-10 pointer-coarse:w-10 ${active ? "bg-fill" : ""} ${className}`}
     >
       <Icon className="h-[17px] w-[17px]" />
     </button>
