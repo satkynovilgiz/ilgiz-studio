@@ -57,7 +57,11 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
       w,
       h,
       x: Math.max(16, (vp.w - w) / 2 - 40) + shift,
-      y: Math.max(MENU_BAR + 8, MENU_BAR + (vp.h - MENU_BAR - DOCK_SPACE - h) / 2 - 20) + shift,
+      // Cascade downwards only as far as the Dock.
+      y: Math.min(
+        vp.h - DOCK_SPACE - h,
+        Math.max(MENU_BAR + 8, MENU_BAR + (vp.h - MENU_BAR - DOCK_SPACE - h) / 2 - 20) + shift
+      ),
     };
   });
   const [moving, setMoving] = useState(false);
