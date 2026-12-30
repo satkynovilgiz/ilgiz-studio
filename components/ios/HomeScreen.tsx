@@ -49,7 +49,7 @@ export function HomeScreen() {
         <Search className="h-3 w-3" strokeWidth={3} />
         Search
       </button>
-      <nav aria-label="Dock" className="glass mx-3 mb-[max(env(safe-area-inset-bottom),12px)] grid grid-cols-4 justify-items-center rounded-[34px] py-[15px]">
+      <nav aria-label="Dock" className="glass mx-3 mb-[max(env(safe-area-inset-bottom),12px)] grid grid-cols-4 justify-items-center rounded-[34px] py-[15px] pad:mx-auto pad:flex pad:gap-5 pad:px-5">
         <AppButton label={false} name="Mail" Icon={APPS.mail.Icon} onClick={() => open("mail")} />
         <AppButton label={false} name="Safari" Icon={APPS.safari.Icon} onClick={() => open("safari")} />
         <AppButton label={false} name={telegram.name} Icon={telegram.Icon} onClick={() => openLink(telegram.href)} />
