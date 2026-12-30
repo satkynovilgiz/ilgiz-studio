@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { BatteryFull, Search, SlidersHorizontal, Wifi } from "lucide-react";
 import { AppleLogo } from "@/components/icons/AppIcons";
@@ -85,6 +85,15 @@ export function MenuBar() {
     ],
   };
 
+  // Left and right move between open menus, as on a Mac.
+  const onMenuKey = (event: ReactKeyboardEvent) => {
+    if (!menu || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+    event.preventDefault();
+    const names = Object.keys(menus);
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    setMenu(names[(names.indexOf(menu) + step + names.length) % names.length]);
+  };
+
   const item = "flex h-[22px] items-center rounded-md px-2.5";
 
   return (
@@ -93,7 +102,7 @@ export function MenuBar() {
       <header className="fixed inset-x-0 top-0 z-[1100] hidden h-7 items-center justify-between px-2 text-[13px] text-white [text-shadow:0_0_3px_rgba(0,0,0,0.35)] mac:flex">
         {/* Blur sits on its own layer: on the header it would stop the menus from blurring. */}
         <div className="absolute inset-0 -z-10 bg-black/20 backdrop-blur-2xl backdrop-saturate-150" />
-        <nav aria-label="Menu bar" className="flex items-center">
+        <nav aria-label="Menu bar" onKeyDown={onMenuKey} className="flex items-center">
           {Object.entries(menus).map(([name, entries], index) => (
             <div key={index} className="relative">
               <button
