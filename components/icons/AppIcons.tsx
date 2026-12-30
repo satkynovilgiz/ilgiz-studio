@@ -49,6 +49,14 @@ export function MailIcon() {
   );
 }
 
+export function MessagesIcon() {
+  return (
+    <Tile from="#67e36f" to="#0bbd2b">
+      <path d="M50 20c-20 0-35 12.5-35 28 0 9.5 5.7 17.8 14.5 22.8-.6 4.5-3 8.5-6.5 11.2 6.5 0 12-2.4 16-6.9 3.5.6 7.2.9 11 .9 20 0 35-12.5 35-28S70 20 50 20Z" fill="#fff" />
+    </Tile>
+  );
+}
+
 export function NotesIcon() {
   return (
     <Tile from="#ffffff" to="#f1f0ec">

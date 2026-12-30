@@ -7,6 +7,7 @@ import {
   InstagramIcon,
   LinkedInIcon,
   MailIcon,
+  MessagesIcon,
   NotesIcon,
   PhotosIcon,
   SafariIcon,
@@ -20,6 +21,7 @@ export type AppId =
   | "finder"
   | "safari"
   | "mail"
+  | "messages"
   | "photos"
   | "calendar"
   | "notes"
@@ -49,6 +51,7 @@ export const APPS: Record<AppId, AppInfo> = {
   finder: app("finder", "Finder", FinderIcon, [920, 580]),
   safari: app("safari", "Safari", SafariIcon, [1040, 680]),
   mail: app("mail", "Mail", MailIcon, [800, 560]),
+  messages: app("messages", "Messages", MessagesIcon, [560, 600]),
   photos: app("photos", "Photos", PhotosIcon, [940, 620]),
   calendar: app("calendar", "Calendar", CalendarIcon, [820, 600]),
   notes: app("notes", "Notes", NotesIcon, [860, 580]),
