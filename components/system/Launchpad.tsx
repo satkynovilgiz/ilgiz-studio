@@ -22,14 +22,14 @@ export function Launchpad() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18 }}
       onClick={() => setOverlay(null)}
-      className="fixed inset-0 z-[900] flex items-center justify-center overflow-y-auto bg-black/30 pb-24 pt-12 backdrop-blur-3xl"
+      className="fixed inset-0 z-[900] flex overflow-y-auto bg-black/30 pb-24 pt-12 backdrop-blur-3xl"
     >
       <motion.div
         initial={{ scale: 1.12 }}
         animate={{ scale: 1 }}
         exit={{ scale: 1.08 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="grid grid-cols-4 gap-x-12 gap-y-8 lg:grid-cols-6 lg:gap-x-16"
+        className="m-auto grid grid-cols-4 gap-x-12 gap-y-8 lg:grid-cols-6 lg:gap-x-16"
       >
         {items.map(({ id, name, Icon, run }, i) => (
           <button
