@@ -1,13 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ToastProvider } from "@/lib/toast-context";
-import { WindowManagerProvider } from "@/lib/window-context";
+import { MotionConfig } from "framer-motion";
+import { SystemProvider } from "@/lib/system";
+import { WindowsProvider } from "@/lib/windows";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <WindowManagerProvider>
-      <ToastProvider>{children}</ToastProvider>
-    </WindowManagerProvider>
+    <MotionConfig reducedMotion="user">
+      <WindowsProvider>
+        <SystemProvider>{children}</SystemProvider>
+      </WindowsProvider>
+    </MotionConfig>
   );
 }

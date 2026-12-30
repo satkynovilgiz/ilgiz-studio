@@ -1,53 +1,143 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #eef0f4;
-  --foreground: #1c1c1e;
+  color-scheme: light;
+  --accent: #0a7aff;
+  --surface: #ffffff;
+  --chrome: #f6f6f7;
+  --sidebar: rgba(236, 237, 241, 0.86);
+  --ink: #1d1d1f;
+  --ink-2: #66666c;
+  --line: rgba(0, 0, 0, 0.1);
+  --fill: rgba(0, 0, 0, 0.055);
+  --glass: rgba(246, 246, 250, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #1e1e20;
+  --chrome: #29292c;
+  --sidebar: rgba(40, 40, 45, 0.84);
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a8;
+  --line: rgba(255, 255, 255, 0.11);
+  --fill: rgba(255, 255, 255, 0.08);
+  --glass: rgba(34, 34, 42, 0.56);
+  --glass-edge: rgba(255, 255, 255, 0.2);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0b0d;
-    --foreground: #f2f2f4;
-  }
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-chrome: var(--chrome);
+  --color-sidebar: var(--sidebar);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-fill: var(--fill);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, "Cascadia Mono", Consolas, monospace;
 }
 
 html,
 body {
   height: 100%;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+button,
+summary {
+  cursor: default;
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@layer base {
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent);
+    outline-offset: 1px;
+  }
 }
 
-.thin-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Each wallpaper ships a landscape crop and a portrait crop for phones. */
+[data-wallpaper="starry"] { --wp: url(/wallpapers/starry.webp); --wp-sm: url(/wallpapers/starry-sm.webp); }
+[data-wallpaper="violet"] { --wp: url(/wallpapers/violet.webp); --wp-sm: url(/wallpapers/violet-sm.webp); }
+[data-wallpaper="clouds"] { --wp: url(/wallpapers/clouds.webp); --wp-sm: url(/wallpapers/clouds-sm.webp); }
+[data-wallpaper="highlands"] { --wp: url(/wallpapers/highlands.webp); --wp-sm: url(/wallpapers/highlands-sm.webp); }
+[data-wallpaper="valley"] { --wp: url(/wallpapers/valley.webp); --wp-sm: url(/wallpapers/valley-sm.webp); }
+[data-wallpaper="shore"] { --wp: url(/wallpapers/shore.webp); --wp-sm: url(/wallpapers/shore-sm.webp); }
+[data-wallpaper="studio"] {
+  --wp: radial-gradient(ellipse at 75% 90%, #7c3aed 0%, #3b1a75 38%, #150b2e 100%);
+  --wp-sm: var(--wp);
 }
 
-.thin-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.35);
-  border-radius: 999px;
+.wallpaper {
+  background: #0d1530 var(--wp-sm) center / cover no-repeat;
 }
 
-.thin-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+@media (min-width: 768px) {
+  .wallpaper {
+    background-image: var(--wp);
+  }
+}
+
+/* Translucent system material: menus, dock, widgets, panels. */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  backdrop-filter: blur(36px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 0.5px var(--glass-edge),
+    inset 0 1px 0 var(--glass-edge),
+    0 0 0 0.5px rgba(0, 0, 0, 0.18),
+    0 12px 36px rgba(0, 0, 0, 0.26);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--chrome);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.on-wallpaper {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.45) transparent;
+}
+
+@keyframes dock-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-22px); }
+  60% { transform: translateY(0); }
+  78% { transform: translateY(-8px); }
+}
+
+.dock-bounce {
+  animation: dock-bounce 0.7s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-bounce {
+    animation: none;
+  }
+}
+
+/* iOS Safari zooms the page when a focused field is smaller than 16px. */
+@media (pointer: coarse) {
+  input,
+  textarea {
+    font-size: 16px !important;
+  }
 }

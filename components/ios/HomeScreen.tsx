@@ -1,0 +1,59 @@
+"use client";
+
+import { type ComponentType } from "react";
+import { Search } from "lucide-react";
+import { APPS, LINKS, openLink, type AppId } from "@/lib/apps";
+import { useSystem } from "@/lib/system";
+import { useWindows } from "@/lib/windows";
+import { CalendarWidget, ClockWidget, ProfileWidget } from "@/components/system/Widgets";
+
+const GRID: AppId[] = ["finder", "photos", "calendar", "notes", "about", "terminal", "settings"];
+
+function AppButton({ name, Icon, onClick, label = true }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean }) {
+  return (
+    <button onClick={onClick} aria-label={name} className="on-wallpaper flex flex-col items-center gap-1.5 transition-transform active:scale-90 active:brightness-75">
+      <span className="h-[60px] w-[60px] drop-shadow-md"><Icon /></span>
+      {label && <span className="whitespace-nowrap text-[11.5px] font-medium">{name}</span>}
+    </button>
+  );
+}
+
+const SHORT: Partial<Record<AppId, string>> = { finder: "Work", settings: "Settings", about: "Ilgiz" };
+
+export function HomeScreen() {
+  const { open } = useWindows();
+  const { setOverlay } = useSystem();
+  const [telegram, instagram, github] = LINKS;
+
+  return (
+    <div className="absolute inset-0 flex flex-col pt-[max(env(safe-area-inset-top),16px)] md:hidden">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 [scrollbar-width:none]">
+        <ProfileWidget />
+        <div className="mt-4 grid grid-cols-2 gap-4">
+          <ClockWidget />
+          <CalendarWidget />
+        </div>
+        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5">
+          {GRID.map((id) => (
+            <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
+          ))}
+          <AppButton name={github.name} Icon={github.Icon} onClick={() => openLink(github.href)} />
+        </div>
+      </div>
+
+      <button
+        onClick={() => setOverlay("spotlight")}
+        className="glass mx-auto mb-3 flex h-[30px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-white"
+      >
+        <Search className="h-3 w-3" strokeWidth={3} />
+        Search
+      </button>
+      <nav aria-label="Dock" className="glass mx-3 mb-[max(env(safe-area-inset-bottom),12px)] grid grid-cols-4 justify-items-center rounded-[34px] py-[15px]">
+        <AppButton label={false} name="Mail" Icon={APPS.mail.Icon} onClick={() => open("mail")} />
+        <AppButton label={false} name="Safari" Icon={APPS.safari.Icon} onClick={() => open("safari")} />
+        <AppButton label={false} name={telegram.name} Icon={telegram.Icon} onClick={() => openLink(telegram.href)} />
+        <AppButton label={false} name={instagram.name} Icon={instagram.Icon} onClick={() => openLink(instagram.href)} />
+      </nav>
+    </div>
+  );
+}

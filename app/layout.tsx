@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { DEFAULTS, PREFERENCES_SCRIPT } from "@/lib/preferences-script";
 import "./globals.css";
 import { Providers } from "./providers";
 
@@ -12,24 +13,27 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Ilgiz Satkynov — Web Designer & Developer",
   description:
-    "ILGIZ.STUDIO — a desktop-simulation portfolio for Ilgiz Satkynov, web designer and developer.",
+    "The portfolio of Ilgiz Satkynov, web designer and developer, built as a working macOS desktop. Browse projects, process and pricing.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f2f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" },
-  ],
+  themeColor: "#0d1530",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    // The inline script edits these attributes before React hydrates.
+    <html
+      lang="en"
+      data-wallpaper={DEFAULTS.wallpaper}
+      className={`${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full font-sans">
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES_SCRIPT }} />
         <Providers>{children}</Providers>
       </body>
     </html>

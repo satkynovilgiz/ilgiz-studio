@@ -1,60 +1,56 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
-interface Position {
+export interface Position {
   x: number;
   y: number;
 }
 
-type PositionsMap = Record<string, Position>;
+type Positions = Record<string, Position>;
 
-const STORAGE_KEY = "ilgiz-studio:icon-positions";
+// v2: offsets from an icon's default slot. v1 stored absolute coordinates.
+const KEY = "ilgiz-studio:icon-offsets";
+const EMPTY: Positions = {};
 const listeners = new Set<() => void>();
-const emptySnapshot: PositionsMap = {};
-let cache: PositionsMap | null = null;
+let cache: Positions | null = null;
 
-function readFromStorage(): PositionsMap {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
-
-function getSnapshot(): PositionsMap {
-  if (cache === null) {
-    cache = readFromStorage();
+function read(): Positions {
+  if (!cache) {
+    cache = EMPTY;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(KEY) ?? "{}");
+      cache = Object.fromEntries(
+        Object.entries(saved as Positions).filter(([, p]) => Number.isFinite(p?.x) && Number.isFinite(p?.y))
+      );
+    } catch {
+      // Missing or unreadable: icons sit in their default slots.
+    }
   }
   return cache;
 }
 
-function getServerSnapshot(): PositionsMap {
-  return emptySnapshot;
-}
-
-function subscribe(callback: () => void) {
-  listeners.add(callback);
-  return () => listeners.delete(callback);
-}
-
-function setPositionInStore(id: string, pos: Position) {
-  cache = { ...getSnapshot(), [id]: pos };
+function write(next: Positions) {
+  cache = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cache));
+    window.localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
-    // localStorage unavailable (private mode, etc.) — positions just won't persist
+    // Storage unavailable (private mode): positions last until reload.
   }
   listeners.forEach((listener) => listener());
 }
 
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  return () => {
+    listeners.delete(callback);
+  };
+}
+
+const setPosition = (id: string, position: Position) => write({ ...read(), [id]: position });
+const reset = () => write(EMPTY);
+
 export function useIconPositions() {
-  const positions = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  const setPosition = useCallback((id: string, pos: Position) => {
-    setPositionInStore(id, pos);
-  }, []);
-
-  return { positions, setPosition };
+  const positions = useSyncExternalStore(subscribe, read, () => EMPTY);
+  return { positions, setPosition, reset };
 }
