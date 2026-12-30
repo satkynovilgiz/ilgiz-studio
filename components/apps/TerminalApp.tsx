@@ -21,6 +21,8 @@ date             what time it is
 theme            switch light / dark
 clear            clear the screen`;
 
+const COMMANDS = ["help", "whoami", "ls", "open", "pricing", "contact", "date", "theme", "clear", ...LINKS.map((l) => l.id)];
+
 export function TerminalApp() {
   const { open } = useWindows();
   const [lines, setLines] = useState<Line[]>([]);
@@ -85,8 +87,20 @@ export function TerminalApp() {
     setLines((prev) => [...prev, { command, output: command ? execute(command) : "" }]);
   };
 
+  /** Finishes the command, or the project name after "open". */
+  const complete = () => {
+    const [, lead, word] = value.match(/^(open )?(.*)$/i)!;
+    const options = lead ? [...PROJECTS.map((p) => p.id), ...Object.keys(APPS)] : COMMANDS;
+    const matches = word ? options.filter((o) => o.startsWith(word.toLowerCase())) : [];
+    if (matches.length === 1) setValue(`${lead ?? ""}${matches[0]}${matches[0] === "open" ? " " : ""}`);
+  };
+
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Enter") return submit();
+    if (event.key === "Tab" && value && !event.shiftKey) {
+      event.preventDefault();
+      return complete();
+    }
     if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     event.preventDefault();
     const history = lines.map((l) => l.command).filter(Boolean);
