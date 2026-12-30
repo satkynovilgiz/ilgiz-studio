@@ -10,7 +10,7 @@ export function ProfileWidget() {
   const { open } = useWindows();
   const button = "flex-1 rounded-full py-1.5 text-[13px] font-semibold active:opacity-70";
   return (
-    <section className="glass rounded-[24px] p-4 text-ink">
+    <section className="glass flex flex-col justify-between rounded-[24px] p-4 text-ink">
       <div className="flex items-center gap-3.5">
         <span className="h-[60px] w-[60px] shrink-0"><AboutIcon /></span>
         <div className="min-w-0">

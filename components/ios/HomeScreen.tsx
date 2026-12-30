@@ -12,8 +12,8 @@ const GRID: AppId[] = ["finder", "photos", "calendar", "notes", "about", "termin
 function AppButton({ name, Icon, onClick, label = true }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean }) {
   return (
     <button onClick={onClick} aria-label={name} className="on-wallpaper flex flex-col items-center gap-1.5 transition-transform active:scale-90 active:brightness-75">
-      <span className="h-[60px] w-[60px] drop-shadow-md"><Icon /></span>
-      {label && <span className="whitespace-nowrap text-[11.5px] font-medium">{name}</span>}
+      <span className="h-[60px] w-[60px] drop-shadow-md pad:h-[78px] pad:w-[78px]"><Icon /></span>
+      {label && <span className="whitespace-nowrap text-[11.5px] font-medium pad:text-[13px]">{name}</span>}
     </button>
   );
 }
@@ -27,13 +27,13 @@ export function HomeScreen() {
 
   return (
     <div className="absolute inset-0 flex flex-col pt-[max(env(safe-area-inset-top),16px)] mac:hidden">
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4 [scrollbar-width:none]">
-        <ProfileWidget />
-        <div className="mt-4 grid grid-cols-2 gap-4">
+      <div className="mx-auto min-h-0 w-full max-w-[460px] flex-1 overflow-y-auto px-5 pb-4 [scrollbar-width:none] pad:max-w-[860px] pad:px-10 pad:pt-8">
+        <div className="grid grid-cols-2 gap-4 pad:grid-cols-4 pad:gap-6">
+          <div className="col-span-2 flex flex-col *:flex-1"><ProfileWidget /></div>
           <ClockWidget />
           <CalendarWidget />
         </div>
-        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5">
+        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-5 pad:gap-y-10">
           {GRID.map((id) => (
             <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
           ))}

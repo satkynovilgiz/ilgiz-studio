@@ -2,6 +2,9 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 /* Windows need a mouse. Phones and iPads get the home screen, whatever their size. */
+/* Home screen layouts: `pad` for iPads, `short` for a phone on its side. */
+@custom-variant pad (@media (min-width: 700px) and (min-height: 501px));
+@custom-variant short (@media (max-height: 500px));
 @custom-variant mac (@media (min-width: 768px) and (pointer: fine));
 
 :root {
