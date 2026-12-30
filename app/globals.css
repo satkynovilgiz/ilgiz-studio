@@ -114,6 +114,17 @@ summary {
   }
 }
 
+/* Selected title text would turn the next window drag into a text drag. */
+[data-drag] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[data-drag] :is(input, textarea) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .on-wallpaper {
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
