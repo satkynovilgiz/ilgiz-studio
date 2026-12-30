@@ -86,7 +86,7 @@ summary {
   background: #0d1530 var(--wp-sm) center / cover no-repeat;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px), (orientation: landscape) {
   .wallpaper {
     background-image: var(--wp);
   }
