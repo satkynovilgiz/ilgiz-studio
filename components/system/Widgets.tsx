@@ -2,7 +2,9 @@
 
 import { AnalogClock } from "./AnalogClock";
 import { MonthGrid } from "@/components/apps/MonthGrid";
+import { ProjectArt } from "@/components/apps/ProjectArt";
 import { AboutIcon } from "@/components/icons/AppIcons";
+import { PROJECTS } from "@/lib/data";
 import { useNow } from "@/lib/use-now";
 import { useWindows } from "@/lib/windows";
 
@@ -55,12 +57,34 @@ export function ClockWidget() {
   );
 }
 
+/** Shows a different project every minute. */
+export function ProjectWidget() {
+  const now = useNow();
+  const { open } = useWindows();
+  if (!now) return null;
+  const project = PROJECTS[Math.floor(now.getTime() / 60_000) % PROJECTS.length];
+  return (
+    <button
+      aria-label={`Featured project: ${project.name}`}
+      onClick={() => open("safari", project.id)}
+      className="glass w-full rounded-[24px] p-2 text-left text-ink transition-transform active:scale-[0.98]"
+    >
+      <span className="block overflow-hidden rounded-[17px]"><ProjectArt project={project} /></span>
+      <span className="flex items-baseline justify-between px-2 pb-0.5 pt-2 text-[13px]">
+        <span className="font-semibold">{project.name}</span>
+        <span className="text-[12px] opacity-70">{project.category}</span>
+      </span>
+    </button>
+  );
+}
+
 export function Widgets() {
   return (
     <div className="absolute left-5 top-12 grid w-[336px] grid-cols-2 gap-4" onPointerDown={(e) => e.stopPropagation()}>
       <div className="col-span-2"><ProfileWidget /></div>
       <ClockWidget />
       <CalendarWidget />
+      <div className="col-span-2 [@media(max-height:759px)]:hidden"><ProjectWidget /></div>
     </div>
   );
 }
