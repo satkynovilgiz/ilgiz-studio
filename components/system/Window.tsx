@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { APPS } from "@/lib/apps";
 import { useViewport } from "@/lib/use-viewport";
@@ -73,6 +74,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     };
   });
   const [moving, setMoving] = useState(false);
+  const [snap, setSnap] = useState<Tile | "full" | null>(null);
 
   const shown = win.maximized
     ? placed("full", vp)
@@ -87,15 +89,24 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     }
   }, [isActive]);
 
-  const track = (event: PointerEvent, update: (dx: number, dy: number) => Rect) => {
+  /** The screen edge under the pointer, if dropping there would place the window. */
+  const edgeAt = (e: { clientX: number; clientY: number }): Tile | "full" | null =>
+    e.clientX <= 6 ? "left" : e.clientX >= vp.w - 6 ? "right" : e.clientY <= MENU_BAR - 6 ? "full" : null;
+
+  const track = (event: PointerEvent, update: (dx: number, dy: number) => Rect, snaps = false) => {
     if (event.button !== 0) return;
     const { clientX, clientY } = event;
     const move = (e: globalThis.PointerEvent) => {
       setMoving(true);
       setRect(update(e.clientX - clientX, e.clientY - clientY));
+      if (snaps) setSnap(edgeAt(e));
     };
-    const stop = () => {
+    const stop = (e: globalThis.PointerEvent) => {
       setMoving(false);
+      setSnap(null);
+      const edge = snaps && e.type === "pointerup" && Math.hypot(e.clientX - clientX, e.clientY - clientY) > 4 ? edgeAt(e) : null;
+      if (edge === "full") toggleMaximize(win.id);
+      else if (edge) setTile(win.id, edge);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", stop);
       window.removeEventListener("pointercancel", stop);
@@ -119,7 +130,7 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     track(event, (dx, dy) => {
       if (win.tile && Math.hypot(dx, dy) > 4) setTile(win.id, null);
       return fit({ ...start, x: start.x + dx, y: start.y + dy }, vp);
-    });
+    }, true);
   };
 
   const startResize = (event: PointerEvent, edge: Edge) => {
@@ -153,6 +164,8 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
     const cx = icon ? icon.x + icon.width / 2 : vp.w / 2;
     return { x: cx - (shown.x + shown.w / 2), y: vp.h - 40 - (shown.y + shown.h / 2) };
   };
+
+  const target = snap && placed(snap, vp);
 
   return (
     <motion.div
@@ -192,6 +205,15 @@ export function Window({ win, z, children }: { win: WindowState; z: number; chil
         onMinimize={() => minimize(win.id)}
         onZoom={() => toggleMaximize(win.id)}
       />
+      {target &&
+        createPortal(
+          <div
+            aria-hidden
+            className="glass pointer-events-none fixed z-[99] rounded-[18px]"
+            style={{ left: target.x, top: target.y, width: target.w, height: target.h }}
+          />,
+          document.querySelector("main")!
+        )}
       {!win.maximized &&
         (Object.keys(EDGES) as Edge[]).map((edge) => (
           <div
