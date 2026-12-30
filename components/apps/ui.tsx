@@ -16,7 +16,7 @@ export function Split({ sidebar, children }: { sidebar: ReactNode; children: Rea
         >
           {sidebar}
         </aside>
-        <div className="flex min-w-0 flex-1 flex-col bg-surface">{children}</div>
+        <div className="relative flex min-w-0 flex-1 flex-col bg-surface">{children}</div>
       </div>
     </div>
   );
