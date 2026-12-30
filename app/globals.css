@@ -19,6 +19,7 @@
   --fill: rgba(0, 0, 0, 0.055);
   --glass: rgba(246, 246, 250, 0.72);
   --glass-edge: rgba(255, 255, 255, 0.55);
+  --glass-shine: rgba(255, 255, 255, 0.34);
 }
 
 .dark {
@@ -32,6 +33,7 @@
   --fill: rgba(255, 255, 255, 0.08);
   --glass: rgba(34, 34, 42, 0.56);
   --glass-edge: rgba(255, 255, 255, 0.2);
+  --glass-shine: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
@@ -94,7 +96,7 @@ summary {
 
 /* Translucent system material: menus, dock, widgets, panels. */
 .glass {
-  background: var(--glass);
+  background: linear-gradient(160deg, var(--glass-shine), transparent 42%), var(--glass);
   -webkit-backdrop-filter: blur(36px) saturate(180%);
   backdrop-filter: blur(36px) saturate(180%);
   box-shadow:
