@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { BatteryFull, Search, SlidersHorizontal, Wifi } from "lucide-react";
 import { AppleLogo } from "@/components/icons/AppIcons";
 import { APPS, LINKS, openLink } from "@/lib/apps";
 import { PROJECTS } from "@/lib/data";
@@ -116,6 +116,10 @@ export function MenuBar() {
         </nav>
 
         <div className="flex items-center">
+          <span aria-hidden className="mr-1 hidden items-center gap-3.5 px-2 lg:flex">
+            <BatteryFull className="h-[19px] w-[19px]" strokeWidth={1.8} />
+            <Wifi className="h-4 w-4" strokeWidth={2.4} />
+          </span>
           <button aria-label="Spotlight search" onClick={() => setOverlay("spotlight")} className={item}>
             <Search className="h-[15px] w-[15px]" strokeWidth={2.4} />
           </button>
