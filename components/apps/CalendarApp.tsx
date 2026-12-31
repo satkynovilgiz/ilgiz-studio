@@ -7,10 +7,36 @@ import { useWindows } from "@/lib/windows";
 import { MonthGrid } from "./MonthGrid";
 import { IconButton, Toolbar } from "./ui";
 
+const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+
+function CallRequest({ day, onAsk }: { day: Date; onAsk: (message: string) => void }) {
+  const date = day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+  const slots = HOURS.map((hour) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour));
+  const clock = (slot: Date) => slot.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+  return (
+    <section aria-label={`Call on ${date}`} className="shrink-0 border-t border-line bg-chrome py-3">
+      <h3 className="px-4 text-[14px] font-bold">{date}</h3>
+      <div className="mt-2 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none]">
+        {slots.map((slot) => (
+          <button
+            key={slot.getHours()}
+            onClick={() => onAsk(`Call on ${date}\nHi Ilgiz,\n\nCould we talk on ${date} at ${clock(slot)}?\n\nIt’s about: `)}
+            className="h-9 shrink-0 rounded-full bg-fill px-3.5 text-[13px] font-medium tabular-nums hover:bg-accent hover:text-white active:opacity-80 pointer-coarse:h-11"
+          >
+            {clock(slot)}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function CalendarApp() {
   const now = useNow();
   const { open } = useWindows();
   const [offset, setOffset] = useState(0);
+  const [picked, setPicked] = useState<Date | null>(null);
   if (!now) return null;
   const month = new Date(now.getFullYear(), now.getMonth() + offset, 1);
 
@@ -28,10 +54,10 @@ export function CalendarApp() {
       <MonthGrid
         month={month}
         today={now}
-        onPick={(date) =>
-          open("mail", `Call on ${date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}`)
-        }
+        picked={picked}
+        onPick={setPicked}
       />
+      {picked && <CallRequest key={picked.toDateString()} day={picked} onAsk={(text) => open("mail", text)} />}
     </div>
   );
 }

@@ -2,17 +2,20 @@ interface Props {
   month: Date;
   today: Date;
   compact?: boolean;
+  picked?: Date | null;
   onPick?: (date: Date) => void;
 }
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-export function MonthGrid({ month, today, compact, onPick }: Props) {
+export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
   const year = month.getFullYear();
   const index = month.getMonth();
   const lead = new Date(year, index, 1).getDay();
   const count = new Date(year, index + 1, 0).getDate();
   const isToday = (d: Date) => d.toDateString() === today.toDateString();
+
+  const isPicked = (d: Date) => d.toDateString() === picked?.toDateString();
 
   if (compact) {
     return (
@@ -51,12 +54,13 @@ export function MonthGrid({ month, today, compact, onPick }: Props) {
               disabled={date < midnight}
               aria-label={date.toLocaleDateString("en-US", { dateStyle: "full" })}
               aria-current={isToday(date) ? "date" : undefined}
+              aria-pressed={isPicked(date)}
               onClick={() => onPick?.(date)}
               className={`group flex flex-col items-end border-b border-r border-line p-1.5 text-[13px] enabled:hover:bg-fill ${
                 weekend ? "bg-fill/40" : ""
               } ${outside || date < midnight ? "text-ink-2/60" : ""}`}
             >
-              <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${isToday(date) ? "bg-[#e5342f] font-semibold text-white" : ""}`}>
+              <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${isPicked(date) ? "bg-accent font-semibold text-white" : isToday(date) ? "bg-[#e5342f] font-semibold text-white" : ""}`}>
                 {date.getDate()}
               </span>
               <span className="mt-auto hidden w-full truncate rounded bg-accent px-1.5 py-0.5 text-left text-[11px] text-white group-enabled:group-hover:block group-focus-visible:block">
