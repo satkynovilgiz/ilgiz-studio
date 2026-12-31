@@ -57,12 +57,12 @@ export function ClockWidget() {
   );
 }
 
-/** Shows a different project every minute. */
-export function ProjectWidget() {
+/** Shows a different project every minute. `offset` keeps two of them from matching. */
+export function ProjectWidget({ offset = 0 }: { offset?: number }) {
   const now = useNow();
   const { open } = useWindows();
   if (!now) return null;
-  const project = PROJECTS[Math.floor(now.getTime() / 60_000) % PROJECTS.length];
+  const project = PROJECTS[Math.floor(now.getTime() / 60_000 + offset) % PROJECTS.length];
   return (
     <button
       aria-label={`Featured project: ${project.name}`}

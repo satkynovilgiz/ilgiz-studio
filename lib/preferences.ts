@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { ACCENTS, DEFAULTS, KEY, type Preferences, type Theme } from "./preferences-script";
-import { WALLPAPERS } from "./wallpapers";
+import { WALLPAPERS, resolveWallpaper } from "./wallpapers";
 
 export { ACCENTS, DEFAULTS, type Theme };
 
@@ -21,6 +21,7 @@ function sanitize(raw: Partial<Preferences> | null): Preferences {
     dockSize: clamp(p.dockSize, 36, 72, DEFAULTS.dockSize),
     magnify: typeof p.magnify === "boolean" ? p.magnify : DEFAULTS.magnify,
     brightness: clamp(p.brightness, 30, 100, DEFAULTS.brightness),
+    sounds: typeof p.sounds === "boolean" ? p.sounds : DEFAULTS.sounds,
   };
 }
 
@@ -58,7 +59,7 @@ export function applyPreferences() {
   const { accent, wallpaper } = getPreferences();
   const root = document.documentElement;
   root.classList.toggle("dark", isDark());
-  root.dataset.wallpaper = wallpaper;
+  root.dataset.wallpaper = resolveWallpaper(wallpaper, new Date().getHours());
   root.style.setProperty("--accent", accent);
 }
 

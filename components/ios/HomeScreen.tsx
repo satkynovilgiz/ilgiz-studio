@@ -5,13 +5,13 @@ import { Search } from "lucide-react";
 import { APPS, LINKS, openLink, type AppId } from "@/lib/apps";
 import { useSystem } from "@/lib/system";
 import { useWindows } from "@/lib/windows";
-import { CalendarWidget, ClockWidget, ProfileWidget } from "@/components/system/Widgets";
+import { CalendarWidget, ClockWidget, ProfileWidget, ProjectWidget } from "@/components/system/Widgets";
 
-const GRID: AppId[] = ["finder", "photos", "calendar", "notes", "about", "terminal", "settings"];
+const GRID: AppId[] = ["finder", "photos", "calendar", "calculator", "notes", "about", "terminal", "settings"];
 
-function AppButton({ name, Icon, onClick, label = true }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean }) {
+function AppButton({ name, Icon, onClick, label = true, className = "" }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean; className?: string }) {
   return (
-    <button onClick={onClick} aria-label={name} className="on-wallpaper flex flex-col items-center gap-1.5 transition-transform active:scale-90 active:brightness-75">
+    <button onClick={onClick} aria-label={name} className={`on-wallpaper flex-col items-center gap-1.5 transition-transform active:scale-90 active:brightness-75 ${className || "flex"}`}>
       <span className="h-[60px] w-[60px] drop-shadow-md pad:h-[78px] pad:w-[78px] short:h-[52px] short:w-[52px]"><Icon /></span>
       {label && <span className="whitespace-nowrap text-[11.5px] font-medium pad:text-[13px]">{name}</span>}
     </button>
@@ -33,13 +33,17 @@ export function HomeScreen() {
           <div className="short:hidden"><ClockWidget /></div>
           <div className="short:hidden"><CalendarWidget /></div>
         </div>
-        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-5 pad:gap-y-10 short:mt-0 short:flex-1 short:grid-cols-5 short:content-start short:gap-y-3">
+        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-6 pad:gap-y-10 short:mt-0 short:flex-1 short:grid-cols-6 short:content-start short:gap-y-3">
           {GRID.map((id) => (
             <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
           ))}
           <AppButton name={linkedin.name} Icon={linkedin.Icon} onClick={() => openLink(linkedin.href)} />
           <AppButton name={instagram.name} Icon={instagram.Icon} onClick={() => openLink(instagram.href)} />
           <AppButton name={github.name} Icon={github.Icon} onClick={() => openLink(github.href)} />
+        </div>
+        <div className="mt-12 hidden grid-cols-2 gap-6 pad:portrait:grid">
+          <ProjectWidget />
+          <ProjectWidget offset={1} />
         </div>
       </div>
 
@@ -54,6 +58,9 @@ export function HomeScreen() {
         <AppButton label={false} name="Messages" Icon={APPS.messages.Icon} onClick={() => open("messages")} />
         <AppButton label={false} name="Mail" Icon={APPS.mail.Icon} onClick={() => open("mail")} />
         <AppButton label={false} name="Safari" Icon={APPS.safari.Icon} onClick={() => open("safari")} />
+        {(["photos", "calculator", "notes"] as const).map((id) => (
+          <AppButton key={id} label={false} name={APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} className="hidden pad:flex" />
+        ))}
         <AppButton label={false} name={telegram.name} Icon={telegram.Icon} onClick={() => openLink(telegram.href)} />
       </nav>
     </div>

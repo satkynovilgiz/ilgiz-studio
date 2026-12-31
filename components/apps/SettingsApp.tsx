@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { Image as ImageIcon, PanelBottom, SunMoon } from "lucide-react";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { Image as ImageIcon, PanelBottom, SunMoon, Volume2 } from "lucide-react";
 import { ACCENTS, DEFAULTS, setPreferences, usePreferences, type Theme } from "@/lib/preferences";
+import { play } from "@/lib/sounds";
 import { useIsMac } from "@/lib/use-is-mac";
 import { WALLPAPERS } from "@/lib/wallpapers";
 import { Chips, SidebarItem, Split, Toolbar } from "./ui";
@@ -10,6 +11,7 @@ import { Chips, SidebarItem, Split, Toolbar } from "./ui";
 const PANES = [
   { id: "appearance", label: "Appearance", Icon: SunMoon },
   { id: "wallpaper", label: "Wallpaper", Icon: ImageIcon },
+  { id: "sound", label: "Sound", Icon: Volume2 },
   { id: "dock", label: "Desktop & Dock", Icon: PanelBottom },
 ];
 
@@ -18,6 +20,28 @@ const THEMES: { id: Theme; label: string; bg: string }[] = [
   { id: "dark", label: "Dark", bg: "#2a2a30" },
   { id: "auto", label: "Auto", bg: "linear-gradient(90deg,#e9eaf0 50%,#2a2a30 50%)" },
 ];
+
+const PREVIEWS: Record<string, CSSProperties> = {
+  studio: { backgroundImage: "url(/ilgizsatkynov.webp), radial-gradient(ellipse at 70% 90%, #7c3aed, #150b2e)" },
+  dynamic: {
+    background:
+      "url(/wallpapers/valley-thumb.webp) left / 50% 100% no-repeat, url(/wallpapers/starry-thumb.webp) right / 50% 100% no-repeat",
+  },
+};
+
+function Switch({ label, on, onChange }: { label: string; on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => onChange(!on)}
+      className={`h-[24px] w-[42px] shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-accent" : "bg-ink/25"}`}
+    >
+      <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-[18px]" : ""}`} />
+    </button>
+  );
+}
 
 const Group = ({ children }: { children: ReactNode }) => (
   <div className="divide-y divide-line rounded-xl bg-fill px-4 text-[14px]">{children}</div>
@@ -76,12 +100,31 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
               <button key={w.id} role="radio" aria-checked={prefs.wallpaper === w.id} onClick={() => setPreferences({ wallpaper: w.id })} className="text-[13px]">
                 <span
                   className={`block aspect-[16/10] rounded-xl bg-cover bg-center ${prefs.wallpaper === w.id ? `ring-[3px] ${ring}` : ""}`}
-                  style={{ backgroundImage: w.thumb ? `url(${w.thumb})` : "url(/ilgizsatkynov.webp), radial-gradient(ellipse at 70% 90%, #7c3aed, #150b2e)" }}
+                  style={PREVIEWS[w.id] ?? { backgroundImage: `url(${w.thumb})` }}
                 />
                 <span className="mt-2 block">{w.name}</span>
               </button>
             ))}
           </div>
+        )}
+
+        {pane === "sound" && (
+          <Group>
+            <div className="flex items-center justify-between gap-6 py-3.5">
+              <span>
+                <span className="block">System sounds</span>
+                <span className="block text-[12px] text-ink-2">Soft tones for windows, notifications and the lock screen</span>
+              </span>
+              <Switch
+                label="System sounds"
+                on={prefs.sounds}
+                onChange={(sounds) => {
+                  setPreferences({ sounds });
+                  play("notice");
+                }}
+              />
+            </div>
+          </Group>
         )}
 
         {pane === "dock" && (
@@ -92,15 +135,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
             </label>
             <div className="flex items-center justify-between py-3.5">
               Magnification
-              <button
-                role="switch"
-                aria-checked={prefs.magnify}
-                aria-label="Magnification"
-                onClick={() => setPreferences({ magnify: !prefs.magnify })}
-                className={`h-[24px] w-[42px] rounded-full p-0.5 transition-colors ${prefs.magnify ? "bg-accent" : "bg-ink/25"}`}
-              >
-                <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${prefs.magnify ? "translate-x-[18px]" : ""}`} />
-              </button>
+              <Switch label="Magnification" on={prefs.magnify} onChange={(magnify) => setPreferences({ magnify })} />
             </div>
             <div className="flex items-center justify-between py-3">
               Restore every setting

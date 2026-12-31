@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Eye, FlaskConical, Folder, LayoutGrid, List, Mail, Search, ShoppingBag, StickyNote, Trash2, User } from "lucide-react";
+import { Calculator, ChevronLeft, ChevronRight, Eye, FlaskConical, Folder, LayoutGrid, List, Mail, Search, ShoppingBag, StickyNote, Trash2, User } from "lucide-react";
 import { PROJECTS } from "@/lib/data";
 import { useHistory } from "@/lib/use-history";
 import { useWindows } from "@/lib/windows";
@@ -43,6 +43,7 @@ export function FinderApp({ param = "all" }: { param?: string }) {
           <SidebarTitle>Ilgiz</SidebarTitle>
           <SidebarItem label="About Me" Icon={User} active={false} onClick={() => open("notes", "about")} />
           <SidebarItem label="Pricing" Icon={StickyNote} active={false} onClick={() => open("notes", "pricing")} />
+          <SidebarItem label="Calculator" Icon={Calculator} active={false} onClick={() => open("calculator")} />
           <SidebarItem label="Contact" Icon={Mail} active={false} onClick={() => open("mail")} />
           <SidebarTitle>Locations</SidebarTitle>
           <SidebarItem {...nav[4]} />

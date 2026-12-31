@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import { applyPreferences, usePreferences } from "@/lib/preferences";
+import { useSounds } from "@/lib/use-sounds";
+import { useNow } from "@/lib/use-now";
+import { useDeepLink } from "@/lib/use-deep-link";
 import { useSystem } from "@/lib/system";
 import { ControlCenter } from "./ControlCenter";
 import { Launchpad } from "./Launchpad";
@@ -13,6 +16,9 @@ import { Spotlight } from "./Spotlight";
 export function Overlays() {
   const { overlay, setOverlay } = useSystem();
   const { brightness } = usePreferences();
+  useDeepLink();
+  useSounds();
+  const hour = useNow()?.getHours();
 
   useEffect(() => {
     applyPreferences();
@@ -20,6 +26,9 @@ export function Overlays() {
     media.addEventListener("change", applyPreferences);
     return () => media.removeEventListener("change", applyPreferences);
   }, []);
+
+  // Moves the dynamic wallpaper on while the page stays open.
+  useEffect(applyPreferences, [hour]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

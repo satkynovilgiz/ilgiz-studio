@@ -5,9 +5,10 @@ The portfolio of Ilgiz Satkynov, web designer and developer, built as a working 
 ## What works
 
 - **Windows:** drag, resize from any edge, snap to a half or the full screen, minimize into the Dock
-- **Apps:** Finder with Quick Look, Safari, Messages, Mail, Photos, Calendar, Notes, Terminal, System Settings
+- **Apps:** Finder with Quick Look, Safari, Messages, Mail, Photos, Calendar, Calculator, Notes, Terminal, System Settings
 - **System:** menu bar, Dock magnification, Spotlight (`⌘K` / `Ctrl K`), Launchpad, Control Center, lock screen, desktop icons and right-click menu
-- **Personal:** light, dark and auto themes, accent colors, seven wallpapers. Choices are saved in the browser.
+- **Personal:** light, dark and auto themes, accent colors, optional sounds, seven wallpapers and one that follows the time of day. Choices are saved in the browser.
+- **For clients:** a price calculator, call requests in Calendar, and a link to every project, such as `/#safari/fieldnote` or `/#calculator/store`
 
 ## Run it
 
@@ -23,6 +24,8 @@ npm run dev
 | What | File |
 | --- | --- |
 | Projects, prices, contact links, bio | `lib/data.ts` |
+| Calculator choices | `lib/estimate.ts` |
+| Dynamic wallpaper hours | `lib/wallpapers.ts` |
 | Questions and answers in Messages | `lib/faq.ts` |
 | Site address, title and description | `lib/site.ts` |
 | Which screens get the desktop | `lib/use-is-mac.ts` and the `mac` variant in `app/globals.css` |

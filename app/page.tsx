@@ -5,7 +5,7 @@ import { MenuBar } from "@/components/system/MenuBar";
 import { Overlays } from "@/components/system/Overlays";
 import { Wallpaper } from "@/components/system/Wallpaper";
 import { WindowLayer } from "@/components/system/WindowLayer";
-import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, TELEGRAM_URL } from "@/lib/data";
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, PRICING, TELEGRAM_URL } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 
 const PERSON = {
@@ -15,6 +15,11 @@ const PERSON = {
   jobTitle: "Web Designer & Developer",
   url: SITE_URL,
   image: `${SITE_URL}/ilgiz.webp`,
+  makesOffer: PRICING.filter((p) => p.amount).map((p) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: p.label },
+    priceSpecification: { "@type": "PriceSpecification", minPrice: p.amount, priceCurrency: "USD" },
+  })),
   sameAs: [LINKEDIN_URL, GITHUB_URL, INSTAGRAM_URL, TELEGRAM_URL],
 };
 

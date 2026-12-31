@@ -85,6 +85,9 @@ export function MessagesApp() {
         ))}
         {asked.length > 0 && (
           <>
+            {asked.includes("price") && (
+              <button onClick={() => open("calculator")} className={chip}>Estimate my site</button>
+            )}
             <button onClick={() => open("mail")} className={chip}>Write an email</button>
             {LINKS.filter((l) => l.id === "telegram" || l.id === "linkedin").map((l) => (
               <button key={l.id} onClick={() => openLink(l.href)} className={chip}>Chat on {l.name}</button>

@@ -9,8 +9,13 @@ export interface Project {
   tags: string[];
 }
 
+export type PriceId = "edits" | "one-page" | "multi-page" | "store" | "custom";
+
 export interface PricingItem {
+  id: PriceId;
   label: string;
+  /** Starting price in dollars. Left out when it depends on the project. */
+  amount?: number;
   price: string;
 }
 
