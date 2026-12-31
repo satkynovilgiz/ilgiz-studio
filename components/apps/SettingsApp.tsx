@@ -27,6 +27,20 @@ const PREVIEWS: Record<string, CSSProperties> = {
   },
 };
 
+function Switch({ label, on, onChange }: { label: string; on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => onChange(!on)}
+      className={`h-[24px] w-[42px] shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-accent" : "bg-ink/25"}`}
+    >
+      <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-[18px]" : ""}`} />
+    </button>
+  );
+}
+
 const Group = ({ children }: { children: ReactNode }) => (
   <div className="divide-y divide-line rounded-xl bg-fill px-4 text-[14px]">{children}</div>
 );
@@ -100,15 +114,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
             </label>
             <div className="flex items-center justify-between py-3.5">
               Magnification
-              <button
-                role="switch"
-                aria-checked={prefs.magnify}
-                aria-label="Magnification"
-                onClick={() => setPreferences({ magnify: !prefs.magnify })}
-                className={`h-[24px] w-[42px] rounded-full p-0.5 transition-colors ${prefs.magnify ? "bg-accent" : "bg-ink/25"}`}
-              >
-                <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${prefs.magnify ? "translate-x-[18px]" : ""}`} />
-              </button>
+              <Switch label="Magnification" on={prefs.magnify} onChange={(magnify) => setPreferences({ magnify })} />
             </div>
             <div className="flex items-center justify-between py-3">
               Restore every setting
