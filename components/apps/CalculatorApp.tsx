@@ -6,6 +6,7 @@ import { PRICING } from "@/lib/data";
 import { readDraft, saveDraft } from "@/lib/drafts";
 import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, describe, estimateText, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
 import { useWindows } from "@/lib/windows";
+import { ShareButton } from "./ShareButton";
 import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
@@ -27,6 +28,7 @@ export function CalculatorApp({ param }: { param?: string }) {
     <div className="@container flex h-full flex-col bg-surface text-[14px]">
       <Toolbar>
         <h2 className="min-w-0 flex-1 truncate text-[15px] font-bold">Calculator</h2>
+        <ShareButton app="calculator" param={kind} />
         <IconButton label="Start over" Icon={RotateCcw} onClick={() => change(EMPTY)} />
       </Toolbar>
       <div className="flex min-h-0 flex-1 flex-col @2xl:flex-row">
