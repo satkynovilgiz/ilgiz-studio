@@ -3,15 +3,20 @@
 import { useState, type ReactNode } from "react";
 import { Check, Minus, Plus } from "lucide-react";
 import { PRICING } from "@/lib/data";
+import { readDraft, saveDraft } from "@/lib/drafts";
 import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, describe, estimateText, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
 import { useWindows } from "@/lib/windows";
 import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
   const { open } = useWindows();
-  const [estimate, setEstimate] = useState<Estimate>(() => ({ ...EMPTY, ...(isKind(param) && { kind: param }) }));
+  const [estimate, setEstimate] = useState<Estimate>(() => ({ ...readDraft("estimate", EMPTY), ...(isKind(param) && { kind: param }) }));
   const { kind, pages, extras, when } = estimate;
-  const change = (patch: Partial<Estimate>) => setEstimate({ ...estimate, ...patch });
+  const change = (patch: Partial<Estimate>) => {
+    const next = { ...estimate, ...patch };
+    setEstimate(next);
+    saveDraft("estimate", next);
+  };
   const toggle = (name: string) =>
     change({ extras: extras.includes(name) ? extras.filter((e) => e !== name) : [...extras, name] });
 
