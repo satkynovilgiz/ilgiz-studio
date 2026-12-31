@@ -7,14 +7,16 @@ import { SOCIAL } from "@/lib/data";
 import { useSystem } from "@/lib/system";
 import { IconButton, Toolbar } from "./ui";
 
+/** `param` is the subject, optionally followed by a new line and the message. */
 export function MailApp({ param = "" }: { param?: string }) {
   const { notify } = useSystem();
-  const [subject, setSubject] = useState(param);
-  const [body, setBody] = useState("");
+  const [start, ...message] = param.split("\n");
+  const [subject, setSubject] = useState(start);
+  const [body, setBody] = useState(message.join("\n"));
 
   const send = (event: FormEvent) => {
     event.preventDefault();
-    const query = new URLSearchParams({ subject: subject || "New project", body });
+    const query = new URLSearchParams({ subject: subject || "New project", body: body.replaceAll("\n", "\r\n") });
     // mailto needs %20; URLSearchParams writes spaces as "+".
     window.location.href = `mailto:${SOCIAL.email}?${query.toString().replaceAll("+", "%20")}`;
     notify("Mail", `Finish sending in your email app. Nothing opened? Write to ${SOCIAL.email}`);
