@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Image as ImageIcon, PanelBottom, SunMoon } from "lucide-react";
+import { Image as ImageIcon, PanelBottom, SunMoon, Volume2 } from "lucide-react";
 import { ACCENTS, DEFAULTS, setPreferences, usePreferences, type Theme } from "@/lib/preferences";
+import { play } from "@/lib/sounds";
 import { useIsMac } from "@/lib/use-is-mac";
 import { WALLPAPERS } from "@/lib/wallpapers";
 import { Chips, SidebarItem, Split, Toolbar } from "./ui";
@@ -10,6 +11,7 @@ import { Chips, SidebarItem, Split, Toolbar } from "./ui";
 const PANES = [
   { id: "appearance", label: "Appearance", Icon: SunMoon },
   { id: "wallpaper", label: "Wallpaper", Icon: ImageIcon },
+  { id: "sound", label: "Sound", Icon: Volume2 },
   { id: "dock", label: "Desktop & Dock", Icon: PanelBottom },
 ];
 
@@ -104,6 +106,25 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
               </button>
             ))}
           </div>
+        )}
+
+        {pane === "sound" && (
+          <Group>
+            <div className="flex items-center justify-between gap-6 py-3.5">
+              <span>
+                <span className="block">System sounds</span>
+                <span className="block text-[12px] text-ink-2">Soft tones for windows, notifications and the lock screen</span>
+              </span>
+              <Switch
+                label="System sounds"
+                on={prefs.sounds}
+                onChange={(sounds) => {
+                  setPreferences({ sounds });
+                  play("notice");
+                }}
+              />
+            </div>
+          </Group>
         )}
 
         {pane === "dock" && (
