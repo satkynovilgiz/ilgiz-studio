@@ -67,7 +67,7 @@ export function buildIndex(open: (id: AppId, param?: string) => void): SearchRes
   ];
 }
 
-const SUGGESTED = ["work", "app-messages", "note-pricing", "app-mail", "linkedin"];
+const SUGGESTED = ["work", "app-messages", "app-calculator", "app-mail", "linkedin"];
 
 /** Shown before anything is typed. */
 export function suggestions(index: SearchResult[]): SearchResult[] {
