@@ -11,6 +11,7 @@ export interface Preferences {
   dockSize: number;
   magnify: boolean;
   brightness: number;
+  sounds: boolean;
 }
 
 export const ACCENTS = [
@@ -32,6 +33,7 @@ export const DEFAULTS: Preferences = {
   dockSize: 52,
   magnify: true,
   brightness: 100,
+  sounds: false,
 };
 
 // Runs at the top of <body>, before first paint so a saved theme or wallpaper never flashes.

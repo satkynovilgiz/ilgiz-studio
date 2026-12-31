@@ -21,6 +21,7 @@ function sanitize(raw: Partial<Preferences> | null): Preferences {
     dockSize: clamp(p.dockSize, 36, 72, DEFAULTS.dockSize),
     magnify: typeof p.magnify === "boolean" ? p.magnify : DEFAULTS.magnify,
     brightness: clamp(p.brightness, 30, 100, DEFAULTS.brightness),
+    sounds: typeof p.sounds === "boolean" ? p.sounds : DEFAULTS.sounds,
   };
 }
 
