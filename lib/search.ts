@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { FinderIcon, NotesIcon, SettingsIcon, SafariIcon } from "@/components/icons/AppIcons";
+import { CalculatorIcon, FinderIcon, NotesIcon, SettingsIcon, SafariIcon } from "@/components/icons/AppIcons";
 import { APP_LIST, LINKS, openLink, type AppId } from "./apps";
 import { PRICING, PROJECTS } from "./data";
 import { NOTES } from "./notes";
@@ -14,6 +14,11 @@ export interface SearchResult {
   run: () => void;
 }
 
+const KEYWORDS: Partial<Record<AppId, string>> = {
+  mail: "contact email hire",
+  calculator: "price cost estimate quote budget",
+};
+
 export function buildIndex(open: (id: AppId, param?: string) => void): SearchResult[] {
   return [
     ...APP_LIST.map((app) => ({
@@ -21,7 +26,7 @@ export function buildIndex(open: (id: AppId, param?: string) => void): SearchRes
       title: app.name,
       kind: "Application",
       Icon: app.Icon,
-      keywords: app.id === "mail" ? "contact email hire" : "",
+      keywords: KEYWORDS[app.id] ?? "",
       run: () => open(app.id),
     })),
     ...PROJECTS.map((p) => ({
@@ -50,12 +55,12 @@ export function buildIndex(open: (id: AppId, param?: string) => void): SearchRes
       run: () => openLink(link.href),
     })),
     ...PRICING.map((p) => ({
-      id: `price-${p.label}`,
+      id: `price-${p.id}`,
       title: `${p.label}, ${p.price}`,
       kind: "Price",
-      Icon: NotesIcon,
+      Icon: CalculatorIcon,
       keywords: "cost price how much quote",
-      run: () => open("notes", "pricing"),
+      run: () => open("calculator", p.id),
     })),
     { id: "dark", title: "Toggle Dark Mode", kind: "Action", Icon: SettingsIcon, keywords: "light theme appearance", run: toggleDark },
     { id: "wallpaper", title: "Next Wallpaper", kind: "Action", Icon: SettingsIcon, keywords: "background stars", run: nextWallpaper },
