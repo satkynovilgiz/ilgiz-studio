@@ -16,7 +16,10 @@ ls               list projects
 open <name>      open a project or an app
 pricing          what a site costs
 contact          how to reach me
-linkedin         open my LinkedIn (also: github, telegram, instagram)
+linkedin         open my LinkedIn
+telegram         chat with me
+instagram        see my posts
+github           read my code
 date             what time it is
 theme            switch light / dark
 clear            clear the screen`;
