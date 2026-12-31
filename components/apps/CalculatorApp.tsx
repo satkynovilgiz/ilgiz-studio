@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
 import { PRICING } from "@/lib/data";
-import { EMPTY, HINTS, isKind, startingPrice, type Estimate } from "@/lib/estimate";
-import { Toolbar } from "./ui";
+import { EMPTY, HINTS, MAX_PAGES, MIN_PAGES, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
   const [estimate, setEstimate] = useState<Estimate>(() => ({ ...EMPTY, ...(isKind(param) && { kind: param }) }));
-  const { kind } = estimate;
+  const { kind, pages } = estimate;
   const change = (patch: Partial<Estimate>) => setEstimate({ ...estimate, ...patch });
 
   return (
@@ -23,6 +23,14 @@ export function CalculatorApp({ param }: { param?: string }) {
               <Choice key={p.id} role="radio" checked={p.id === kind} label={p.label} hint={HINTS[p.id]} onClick={() => change({ kind: p.id })} />
             ))}
           </Section>
+          {hasPages(kind) && (
+            <section className="flex items-center gap-2">
+              <h3 className="flex-1 text-[15px] font-bold">How many pages?</h3>
+              <IconButton label="Fewer pages" Icon={Minus} disabled={pages <= MIN_PAGES} onClick={() => change({ pages: pages - 1 })} />
+              <output className="w-8 text-center text-[17px] font-semibold tabular-nums">{pages}</output>
+              <IconButton label="More pages" Icon={Plus} disabled={pages >= MAX_PAGES} onClick={() => change({ pages: pages + 1 })} />
+            </section>
+          )}
         </div>
         <aside className="shrink-0 border-t border-line bg-chrome px-4 py-3 @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
           <p className="text-[12px] text-ink-2">Starting price</p>
