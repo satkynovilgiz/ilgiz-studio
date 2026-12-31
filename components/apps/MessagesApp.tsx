@@ -75,7 +75,7 @@ export function MessagesApp() {
             </li>
           )}
         </ul>
-        <div ref={end} />
+        <div ref={end} className="scroll-mb-4" />
       </div>
       <div className="flex shrink-0 flex-wrap gap-2 border-t border-line px-4 py-3 text-[13px]">
         {left.map((question) => (

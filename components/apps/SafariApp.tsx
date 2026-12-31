@@ -109,7 +109,7 @@ function ProjectPage({ id, onOpen }: { id: string; onOpen: (id: string) => void 
   return (
     <article>
       <ProjectArt project={project} as="h1" />
-      <div className="mx-auto max-w-2xl px-6 py-10">
+      <div className="mx-auto max-w-3xl px-6 py-10">
         <dl className="grid grid-cols-2 gap-6 text-[14px]">
           <div>
             <dt className="text-ink-2">Type</dt>
@@ -120,7 +120,7 @@ function ProjectPage({ id, onOpen }: { id: string; onOpen: (id: string) => void 
             <dd className="mt-0.5 font-semibold">{project.tags.join(", ")}</dd>
           </div>
         </dl>
-        <p className="mt-7 text-[17px] leading-relaxed">{project.description}</p>
+        <p className="mt-7 max-w-xl text-[17px] leading-relaxed">{project.description}</p>
         <button
           onClick={() => open("mail", `A site like ${project.name}`)}
           className="mt-7 rounded-full bg-accent px-5 py-2.5 text-[15px] font-semibold text-white active:opacity-80"
@@ -128,8 +128,8 @@ function ProjectPage({ id, onOpen }: { id: string; onOpen: (id: string) => void 
           Ask for something similar
         </button>
       </div>
-      <section className="mx-auto max-w-3xl border-t border-line px-6 py-8">
-        <h2 className="text-[20px] font-bold">More projects</h2>
+      <section className="mx-auto max-w-3xl px-6 pb-10">
+        <h2 className="border-t border-line pt-8 text-[20px] font-bold">More projects</h2>
         <ul className="mt-4 grid grid-cols-1 gap-5 @md:grid-cols-3">
           {more.map((p) => <li key={p.id}><ProjectCard project={p} onOpen={onOpen} /></li>)}
         </ul>
