@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import { applyPreferences, usePreferences } from "@/lib/preferences";
+import { useSounds } from "@/lib/use-sounds";
 import { useNow } from "@/lib/use-now";
 import { useDeepLink } from "@/lib/use-deep-link";
 import { useSystem } from "@/lib/system";
@@ -16,6 +17,7 @@ export function Overlays() {
   const { overlay, setOverlay } = useSystem();
   const { brightness } = usePreferences();
   useDeepLink();
+  useSounds();
   const hour = useNow()?.getHours();
 
   useEffect(() => {
