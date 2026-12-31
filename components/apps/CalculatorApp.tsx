@@ -59,12 +59,12 @@ export function CalculatorApp({ param }: { param?: string }) {
             ))}
           </Section>
         </div>
-        <aside className="flex shrink-0 items-center justify-between gap-4 border-t border-line bg-chrome px-4 py-3 @2xl:block @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
+        <aside className="flex shrink-0 items-center justify-between gap-4 border-t border-line bg-chrome px-4 py-3 thin-scrollbar @2xl:block @2xl:w-[270px] @2xl:overflow-y-auto @2xl:border-l @2xl:border-t-0 @2xl:p-5">
           <div>
             <p className="text-[12px] text-ink-2">Starting price</p>
             <p aria-live="polite" className="text-[26px] font-bold leading-tight tracking-tight @2xl:text-[38px]">{startingPrice(kind)}</p>
           </div>
-          <ul className="mt-4 hidden space-y-2 border-t border-line pt-4 text-[13px] @2xl:block">
+          <ul className="mt-4 hidden space-y-2 border-t border-line pt-4 text-[13px] @2xl:block short:hidden!">
             {describe(estimate).map((line) => (
               <li key={line} className="flex gap-2">
                 <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={3} />
@@ -72,7 +72,7 @@ export function CalculatorApp({ param }: { param?: string }) {
               </li>
             ))}
           </ul>
-          <p className="mt-4 hidden text-[12px] text-ink-2 @2xl:block">
+          <p className="mt-4 hidden text-[12px] text-ink-2 @2xl:block short:hidden!">
             This is where the price starts. Pages and extras are priced in your quote, after a short call.
           </p>
           <button onClick={ask} className="shrink-0 rounded-full bg-accent px-5 py-2.5 font-semibold text-white active:opacity-80 @2xl:mt-5 @2xl:w-full">
