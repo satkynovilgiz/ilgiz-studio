@@ -4,17 +4,31 @@ import { useState, type FormEvent } from "react";
 import { Copy, Send } from "lucide-react";
 import { LINKS, openLink } from "@/lib/apps";
 import { SOCIAL } from "@/lib/data";
+import { readDraft, saveDraft } from "@/lib/drafts";
 import { useSystem } from "@/lib/system";
 import { useCopy } from "@/lib/use-copy";
 import { IconButton, Toolbar } from "./ui";
 
+interface Draft {
+  subject: string;
+  body: string;
+}
+
 /** `param` is the subject, optionally followed by a new line and the message. */
-export function MailApp({ param = "" }: { param?: string }) {
+export function MailApp({ param }: { param?: string }) {
   const { notify } = useSystem();
   const copy = useCopy();
-  const [start, ...message] = param.split("\n");
+  // Opened plainly, Mail picks up where the visitor left off.
+  const draft = readDraft<Draft>("mail", { subject: "", body: "" });
+  const [start, ...message] = param?.split("\n") ?? [draft.subject, draft.body];
   const [subject, setSubject] = useState(start);
   const [body, setBody] = useState(message.join("\n"));
+
+  const write = (next: Draft) => {
+    setSubject(next.subject);
+    setBody(next.body);
+    saveDraft("mail", next);
+  };
 
   const send = (event: FormEvent) => {
     event.preventDefault();
@@ -46,13 +60,13 @@ export function MailApp({ param = "" }: { param?: string }) {
         </div>
         <label className={row}>
           <span className="text-ink-2">Subject:</span>
-          <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="New project" className={input} />
+          <input value={subject} onChange={(e) => write({ subject: e.target.value, body })} placeholder="New project" className={input} />
         </label>
       </div>
       <textarea
         required
         value={body}
-        onChange={(event) => setBody(event.target.value)}
+        onChange={(event) => write({ subject, body: event.target.value })}
         aria-label="Message"
         placeholder="What are you building, and when do you need it live?"
         className="thin-scrollbar min-h-24 flex-1 resize-none bg-transparent px-4 py-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-2/80"
