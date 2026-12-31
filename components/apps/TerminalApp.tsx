@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { APPS, LINKS, openLink, type AppId } from "@/lib/apps";
-import { PRICING, PROJECTS, SOCIAL } from "@/lib/data";
+import { ABOUT_ROWS, PRICING, PROJECTS, SOCIAL } from "@/lib/data";
 import { toggleDark } from "@/lib/preferences";
 import { useWindows } from "@/lib/windows";
 
@@ -21,11 +21,12 @@ linkedin         open my LinkedIn
 telegram         chat with me
 instagram        see my posts
 github           read my code
+neofetch         about this system
 date             what time it is
 theme            switch light / dark
 clear            clear the screen`;
 
-const COMMANDS = ["help", "whoami", "ls", "open", "pricing", "estimate", "contact", "date", "theme", "clear", ...LINKS.map((l) => l.id)];
+const COMMANDS = ["help", "whoami", "ls", "open", "pricing", "estimate", "contact", "neofetch", "date", "theme", "clear", ...LINKS.map((l) => l.id)];
 
 export function TerminalApp() {
   const { open } = useWindows();
@@ -57,6 +58,8 @@ export function TerminalApp() {
         return "Opening Calculator…";
       case "contact":
         return `email      ${SOCIAL.email}\ntelegram   @${SOCIAL.telegram}\ninstagram  @${SOCIAL.instagram}\ngithub     ${SOCIAL.github}\nlinkedin   in/${SOCIAL.linkedin}`;
+      case "neofetch":
+        return ABOUT_ROWS.map((row) => `${row.label.padEnd(16)}${row.value}`).join("\n");
       case "theme":
         toggleDark();
         return "Switched.";
