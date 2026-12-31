@@ -60,6 +60,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* No single words left alone on the last line. */
+p {
+  text-wrap: pretty;
+}
+
 button,
 summary {
   cursor: default;

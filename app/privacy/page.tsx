@@ -18,8 +18,8 @@ export default function PrivacyPage() {
         are saved in your own browser and never leave it.
       </p>
       <p>
-        Any information you choose to share via email, Telegram, or Instagram
-        when reaching out is used only to discuss and deliver the project you
+        Any information you choose to share via email, LinkedIn, Telegram, or
+        Instagram when reaching out is used only to discuss and deliver the project you
         contacted me about, and is never sold or shared with third parties.
       </p>
       <p>
