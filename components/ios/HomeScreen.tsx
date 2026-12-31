@@ -9,9 +9,9 @@ import { CalendarWidget, ClockWidget, ProfileWidget } from "@/components/system/
 
 const GRID: AppId[] = ["finder", "photos", "calendar", "calculator", "notes", "about", "terminal", "settings"];
 
-function AppButton({ name, Icon, onClick, label = true }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean }) {
+function AppButton({ name, Icon, onClick, label = true, className = "" }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean; className?: string }) {
   return (
-    <button onClick={onClick} aria-label={name} className="on-wallpaper flex flex-col items-center gap-1.5 transition-transform active:scale-90 active:brightness-75">
+    <button onClick={onClick} aria-label={name} className={`on-wallpaper flex-col items-center gap-1.5 transition-transform active:scale-90 active:brightness-75 ${className || "flex"}`}>
       <span className="h-[60px] w-[60px] drop-shadow-md pad:h-[78px] pad:w-[78px] short:h-[52px] short:w-[52px]"><Icon /></span>
       {label && <span className="whitespace-nowrap text-[11.5px] font-medium pad:text-[13px]">{name}</span>}
     </button>
@@ -54,6 +54,9 @@ export function HomeScreen() {
         <AppButton label={false} name="Messages" Icon={APPS.messages.Icon} onClick={() => open("messages")} />
         <AppButton label={false} name="Mail" Icon={APPS.mail.Icon} onClick={() => open("mail")} />
         <AppButton label={false} name="Safari" Icon={APPS.safari.Icon} onClick={() => open("safari")} />
+        {(["photos", "calculator", "notes"] as const).map((id) => (
+          <AppButton key={id} label={false} name={APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} className="hidden pad:flex" />
+        ))}
         <AppButton label={false} name={telegram.name} Icon={telegram.Icon} onClick={() => openLink(telegram.href)} />
       </nav>
     </div>
