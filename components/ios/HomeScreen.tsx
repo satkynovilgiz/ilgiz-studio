@@ -33,7 +33,7 @@ export function HomeScreen() {
           <div className="short:hidden"><ClockWidget /></div>
           <div className="short:hidden"><CalendarWidget /></div>
         </div>
-        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-6 pad:gap-y-10 short:mt-0 short:flex-1 short:grid-cols-5 short:content-start short:gap-y-3">
+        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-6 pad:gap-y-10 short:mt-0 short:flex-1 short:grid-cols-6 short:content-start short:gap-y-3">
           {GRID.map((id) => (
             <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
           ))}
