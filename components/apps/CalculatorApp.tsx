@@ -3,12 +3,12 @@
 import { useState, type ReactNode } from "react";
 import { Check, Minus, Plus } from "lucide-react";
 import { PRICING } from "@/lib/data";
-import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
 import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
   const [estimate, setEstimate] = useState<Estimate>(() => ({ ...EMPTY, ...(isKind(param) && { kind: param }) }));
-  const { kind, pages, extras } = estimate;
+  const { kind, pages, extras, when } = estimate;
   const change = (patch: Partial<Estimate>) => setEstimate({ ...estimate, ...patch });
   const toggle = (name: string) =>
     change({ extras: extras.includes(name) ? extras.filter((e) => e !== name) : [...extras, name] });
@@ -40,6 +40,11 @@ export function CalculatorApp({ param }: { param?: string }) {
               ))}
             </Section>
           )}
+          <Section title="When do you need it?" role="radiogroup">
+            {TIMES.map((time) => (
+              <Choice key={time} role="radio" checked={time === when} label={time} onClick={() => change({ when: time })} />
+            ))}
+          </Section>
         </div>
         <aside className="shrink-0 border-t border-line bg-chrome px-4 py-3 @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
           <p className="text-[12px] text-ink-2">Starting price</p>
