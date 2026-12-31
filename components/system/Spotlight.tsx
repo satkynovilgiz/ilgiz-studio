@@ -3,17 +3,26 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
-import { buildIndex, search, suggestions } from "@/lib/search";
+import { CalculatorIcon } from "@/components/icons/AppIcons";
+import { calculate } from "@/lib/math";
+import { buildIndex, search, suggestions, type SearchResult } from "@/lib/search";
 import { useSystem } from "@/lib/system";
+import { useCopy } from "@/lib/use-copy";
 import { useWindows } from "@/lib/windows";
 
 export function Spotlight() {
   const { setOverlay } = useSystem();
   const { open } = useWindows();
+  const copy = useCopy();
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
   const index = useMemo(() => buildIndex(open), [open]);
-  const results = query.trim() ? search(index, query) : suggestions(index);
+  const answer = calculate(query);
+  const sum: SearchResult[] =
+    answer === null
+      ? []
+      : [{ id: "sum", title: `= ${answer.toLocaleString("en-US", { maximumFractionDigits: 10 })}`, kind: "Copy", Icon: CalculatorIcon, keywords: "", run: () => copy(String(answer)) }];
+  const results = query.trim() ? [...sum, ...search(index, query)] : suggestions(index);
 
   const run = (i: number) => {
     const result = results[i];
