@@ -62,7 +62,7 @@ export function SidebarItem({ label, Icon, active, onClick }: NavItem) {
 /** Stands in for the sidebar when the window is narrow or on a phone. */
 export function Chips({ items }: { items: NavItem[] }) {
   return (
-    <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-line px-3 py-2 text-[13px] [scrollbar-width:none] @2xl:hidden">
+    <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-line px-4 py-2 text-[13px] [scrollbar-width:none] @2xl:hidden">
       {items.map((item) => (
         <button
           key={item.label}
