@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Expand, Image as ImageIcon, Lock, Moon, Sparkles, Sun } from "lucide-react";
+import { Expand, Image as ImageIcon, Lock, Moon, Sparkles, Sun, Sunrise, Volume2 } from "lucide-react";
 import { toggleFullscreen } from "@/lib/fullscreen";
-import { nextWallpaper, setPreferences, toggleDark, usePreferences } from "@/lib/preferences";
+import { DEFAULTS, nextWallpaper, setPreferences, toggleDark, usePreferences } from "@/lib/preferences";
 import { useDark } from "@/lib/use-dark";
 import { useSystem } from "@/lib/system";
 import { useWindows } from "@/lib/windows";
@@ -11,12 +11,22 @@ import { useWindows } from "@/lib/windows";
 export function ControlCenter() {
   const { setOverlay } = useSystem();
   const { open } = useWindows();
-  const { magnify, brightness } = usePreferences();
+  const { magnify, brightness, sounds, wallpaper } = usePreferences();
   const dark = useDark();
+
+  const dynamic = wallpaper === "dynamic";
 
   const tiles = [
     { label: "Dark Mode", state: dark ? "On" : "Off", on: dark, Icon: Moon, run: toggleDark },
     { label: "Dock Zoom", state: magnify ? "On" : "Off", on: magnify, Icon: Sparkles, run: () => setPreferences({ magnify: !magnify }) },
+    { label: "Sounds", state: sounds ? "On" : "Off", on: sounds, Icon: Volume2, run: () => setPreferences({ sounds: !sounds }) },
+    {
+      label: "Day & Night",
+      state: dynamic ? "On" : "Off",
+      on: dynamic,
+      Icon: Sunrise,
+      run: () => setPreferences({ wallpaper: dynamic ? DEFAULTS.wallpaper : "dynamic" }),
+    },
   ];
   const actions = [
     { label: "Wallpaper", Icon: ImageIcon, run: nextWallpaper },
