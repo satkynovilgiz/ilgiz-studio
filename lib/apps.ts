@@ -57,7 +57,7 @@ export const APPS: Record<AppId, AppInfo> = {
   notes: app("notes", "Notes", NotesIcon, [860, 580]),
   terminal: app("terminal", "Terminal", TerminalIcon, [680, 440]),
   settings: app("settings", "System Settings", SettingsIcon, [760, 580]),
-  about: app("about", "About Ilgiz", AboutIcon, [380, 620], [340, 420]),
+  about: app("about", "About Ilgiz", AboutIcon, [380, 700], [340, 420]),
 };
 
 export const APP_LIST = Object.values(APPS);
