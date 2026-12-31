@@ -148,7 +148,7 @@ export function TerminalApp() {
             className="min-w-0 flex-1 bg-transparent caret-[#5ff58a] outline-none"
           />
         </div>
-        <div ref={end} />
+        <div ref={end} className="scroll-mb-3" />
       </div>
     </div>
   );
