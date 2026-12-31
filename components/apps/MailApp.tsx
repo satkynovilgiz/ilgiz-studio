@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Copy, Send } from "lucide-react";
+import { Copy, Send, Trash2 } from "lucide-react";
 import { LINKS, openLink } from "@/lib/apps";
 import { SOCIAL } from "@/lib/data";
 import { readDraft, saveDraft } from "@/lib/drafts";
@@ -45,6 +45,9 @@ export function MailApp({ param }: { param?: string }) {
     <form onSubmit={send} className="@container flex h-full flex-col bg-surface text-[14px]">
       <Toolbar>
         <h2 className="flex-1 truncate text-[15px] font-bold">New Message</h2>
+        {(subject || body) && (
+          <IconButton label="Discard draft" Icon={Trash2} onClick={() => write({ subject: "", body: "" })} />
+        )}
         <button type="submit" className="flex h-8 items-center gap-1.5 rounded-full bg-accent px-3.5 text-[13px] font-semibold text-white active:opacity-80">
           <Send className="h-3.5 w-3.5" />
           Send
