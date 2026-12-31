@@ -93,6 +93,20 @@ export function CalendarIcon() {
   );
 }
 
+const KEYS = ["#a5a5a8", "#a5a5a8", "#a5a5a8", "#ff9f0a", "#5a5a5e", "#5a5a5e", "#5a5a5e", "#ff9f0a", "#5a5a5e", "#5a5a5e", "#5a5a5e", "#ff9f0a"];
+
+export function CalculatorIcon() {
+  return (
+    <Tile from="#48484b" to="#1b1b1d">
+      <rect x="16" y="14" width="68" height="19" rx="5" fill="#d9e3d3" />
+      <path d="M60 19h-6v4.5h3.5a2.5 2.5 0 0 1 0 5H54M69 19a3 3 0 0 1 3 3v3.5a3 3 0 0 1-6 0V22a3 3 0 0 1 3-3Z" fill="none" stroke="#2c3329" strokeWidth="2" strokeLinecap="round" />
+      {KEYS.map((color, i) => (
+        <circle key={i} cx={23.5 + (i % 4) * 17.7} cy={46 + Math.floor(i / 4) * 16.5} r="6.9" fill={color} />
+      ))}
+    </Tile>
+  );
+}
+
 const PADS = ["#34c759", "#ffcc00", "#ff9500", "#ff3b30", "#8e8e93", "#ff2d55", "#af52de", "#0a84ff", "#30d5c8"];
 
 export function LaunchpadIcon() {
