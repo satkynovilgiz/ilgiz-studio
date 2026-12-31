@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Check, Minus, Plus } from "lucide-react";
 import { PRICING } from "@/lib/data";
-import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, describe, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
 import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
@@ -49,6 +49,17 @@ export function CalculatorApp({ param }: { param?: string }) {
         <aside className="shrink-0 border-t border-line bg-chrome px-4 py-3 @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
           <p className="text-[12px] text-ink-2">Starting price</p>
           <p aria-live="polite" className="text-[26px] font-bold leading-tight tracking-tight @2xl:text-[38px]">{startingPrice(kind)}</p>
+          <ul className="mt-4 hidden space-y-2 border-t border-line pt-4 text-[13px] @2xl:block">
+            {describe(estimate).map((line) => (
+              <li key={line} className="flex gap-2">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={3} />
+                {line}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 hidden text-[12px] text-ink-2 @2xl:block">
+            This is where the price starts. Pages and extras are priced in your quote, after a short call.
+          </p>
         </aside>
       </div>
     </div>
