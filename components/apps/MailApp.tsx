@@ -5,11 +5,13 @@ import { Copy, Send } from "lucide-react";
 import { LINKS, openLink } from "@/lib/apps";
 import { SOCIAL } from "@/lib/data";
 import { useSystem } from "@/lib/system";
+import { useCopy } from "@/lib/use-copy";
 import { IconButton, Toolbar } from "./ui";
 
 /** `param` is the subject, optionally followed by a new line and the message. */
 export function MailApp({ param = "" }: { param?: string }) {
   const { notify } = useSystem();
+  const copy = useCopy();
   const [start, ...message] = param.split("\n");
   const [subject, setSubject] = useState(start);
   const [body, setBody] = useState(message.join("\n"));
@@ -20,15 +22,6 @@ export function MailApp({ param = "" }: { param?: string }) {
     // mailto needs %20; URLSearchParams writes spaces as "+".
     window.location.href = `mailto:${SOCIAL.email}?${query.toString().replaceAll("+", "%20")}`;
     notify("Mail", `Finish sending in your email app. Nothing opened? Write to ${SOCIAL.email}`);
-  };
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(SOCIAL.email);
-      notify("Copied", SOCIAL.email);
-    } catch {
-      notify("Couldn’t copy", `Here’s the address: ${SOCIAL.email}`);
-    }
   };
 
   const row = "flex min-h-11 items-center gap-2 border-b border-line";
@@ -49,7 +42,7 @@ export function MailApp({ param = "" }: { param?: string }) {
           <span className="min-w-0 flex-1 truncate">
             <span className="rounded-md bg-accent/15 px-2 py-0.5 font-medium">{SOCIAL.email}</span>
           </span>
-          <IconButton label="Copy email address" Icon={Copy} onClick={copy} />
+          <IconButton label="Copy email address" Icon={Copy} onClick={() => copy(SOCIAL.email)} />
         </div>
         <label className={row}>
           <span className="text-ink-2">Subject:</span>
