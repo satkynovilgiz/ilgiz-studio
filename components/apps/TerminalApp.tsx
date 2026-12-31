@@ -15,6 +15,7 @@ const HELP = `whoami           who built this
 ls               list projects
 open <name>      open a project or an app
 pricing          what a site costs
+estimate         price your own site
 contact          how to reach me
 linkedin         open my LinkedIn
 telegram         chat with me
@@ -24,7 +25,7 @@ date             what time it is
 theme            switch light / dark
 clear            clear the screen`;
 
-const COMMANDS = ["help", "whoami", "ls", "open", "pricing", "contact", "date", "theme", "clear", ...LINKS.map((l) => l.id)];
+const COMMANDS = ["help", "whoami", "ls", "open", "pricing", "estimate", "contact", "date", "theme", "clear", ...LINKS.map((l) => l.id)];
 
 export function TerminalApp() {
   const { open } = useWindows();
@@ -51,6 +52,9 @@ export function TerminalApp() {
         return PROJECTS.map((p) => `${p.id.padEnd(20)}${p.category}`).join("\n");
       case "pricing":
         return PRICING.map((p) => `${p.label.padEnd(25)}${p.price}`).join("\n");
+      case "estimate":
+        open("calculator", arg.replaceAll(" ", "-"));
+        return "Opening Calculator…";
       case "contact":
         return `email      ${SOCIAL.email}\ntelegram   @${SOCIAL.telegram}\ninstagram  @${SOCIAL.instagram}\ngithub     ${SOCIAL.github}\nlinkedin   in/${SOCIAL.linkedin}`;
       case "theme":
