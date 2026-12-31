@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { APPS, LINKS, openLink, type AppId } from "@/lib/apps";
 import { useSystem } from "@/lib/system";
 import { useWindows } from "@/lib/windows";
-import { CalendarWidget, ClockWidget, ProfileWidget } from "@/components/system/Widgets";
+import { CalendarWidget, ClockWidget, ProfileWidget, ProjectWidget } from "@/components/system/Widgets";
 
 const GRID: AppId[] = ["finder", "photos", "calendar", "calculator", "notes", "about", "terminal", "settings"];
 
@@ -33,13 +33,17 @@ export function HomeScreen() {
           <div className="short:hidden"><ClockWidget /></div>
           <div className="short:hidden"><CalendarWidget /></div>
         </div>
-        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-5 pad:gap-y-10 short:mt-0 short:flex-1 short:grid-cols-5 short:content-start short:gap-y-3">
+        <div className="mt-6 grid grid-cols-4 justify-items-center gap-y-5 pad:mt-12 pad:grid-cols-6 pad:gap-y-10 short:mt-0 short:flex-1 short:grid-cols-5 short:content-start short:gap-y-3">
           {GRID.map((id) => (
             <AppButton key={id} name={SHORT[id] ?? APPS[id].name} Icon={APPS[id].Icon} onClick={() => open(id)} />
           ))}
           <AppButton name={linkedin.name} Icon={linkedin.Icon} onClick={() => openLink(linkedin.href)} />
           <AppButton name={instagram.name} Icon={instagram.Icon} onClick={() => openLink(instagram.href)} />
           <AppButton name={github.name} Icon={github.Icon} onClick={() => openLink(github.href)} />
+        </div>
+        <div className="mt-12 hidden grid-cols-2 gap-6 pad:portrait:grid">
+          <ProjectWidget />
+          <ProjectWidget offset={1} />
         </div>
       </div>
 
