@@ -7,7 +7,7 @@ import { useSystem } from "@/lib/system";
 import { useWindows } from "@/lib/windows";
 import { CalendarWidget, ClockWidget, ProfileWidget } from "@/components/system/Widgets";
 
-const GRID: AppId[] = ["finder", "photos", "calendar", "notes", "about", "terminal", "settings"];
+const GRID: AppId[] = ["finder", "photos", "calendar", "calculator", "notes", "about", "terminal", "settings"];
 
 function AppButton({ name, Icon, onClick, label = true }: { name: string; Icon: ComponentType; onClick: () => void; label?: boolean }) {
   return (
