@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { ACCENTS, DEFAULTS, KEY, type Preferences, type Theme } from "./preferences-script";
-import { WALLPAPERS } from "./wallpapers";
+import { WALLPAPERS, resolveWallpaper } from "./wallpapers";
 
 export { ACCENTS, DEFAULTS, type Theme };
 
@@ -58,7 +58,7 @@ export function applyPreferences() {
   const { accent, wallpaper } = getPreferences();
   const root = document.documentElement;
   root.classList.toggle("dark", isDark());
-  root.dataset.wallpaper = wallpaper;
+  root.dataset.wallpaper = resolveWallpaper(wallpaper, new Date().getHours());
   root.style.setProperty("--accent", accent);
 }
 

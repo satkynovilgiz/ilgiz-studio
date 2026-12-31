@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Image as ImageIcon, PanelBottom, SunMoon } from "lucide-react";
 import { ACCENTS, DEFAULTS, setPreferences, usePreferences, type Theme } from "@/lib/preferences";
 import { useIsMac } from "@/lib/use-is-mac";
@@ -18,6 +18,14 @@ const THEMES: { id: Theme; label: string; bg: string }[] = [
   { id: "dark", label: "Dark", bg: "#2a2a30" },
   { id: "auto", label: "Auto", bg: "linear-gradient(90deg,#e9eaf0 50%,#2a2a30 50%)" },
 ];
+
+const PREVIEWS: Record<string, CSSProperties> = {
+  studio: { backgroundImage: "url(/ilgizsatkynov.webp), radial-gradient(ellipse at 70% 90%, #7c3aed, #150b2e)" },
+  dynamic: {
+    background:
+      "url(/wallpapers/valley-thumb.webp) left / 50% 100% no-repeat, url(/wallpapers/starry-thumb.webp) right / 50% 100% no-repeat",
+  },
+};
 
 const Group = ({ children }: { children: ReactNode }) => (
   <div className="divide-y divide-line rounded-xl bg-fill px-4 text-[14px]">{children}</div>
@@ -76,7 +84,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
               <button key={w.id} role="radio" aria-checked={prefs.wallpaper === w.id} onClick={() => setPreferences({ wallpaper: w.id })} className="text-[13px]">
                 <span
                   className={`block aspect-[16/10] rounded-xl bg-cover bg-center ${prefs.wallpaper === w.id ? `ring-[3px] ${ring}` : ""}`}
-                  style={{ backgroundImage: w.thumb ? `url(${w.thumb})` : "url(/ilgizsatkynov.webp), radial-gradient(ellipse at 70% 90%, #7c3aed, #150b2e)" }}
+                  style={PREVIEWS[w.id] ?? { backgroundImage: `url(${w.thumb})` }}
                 />
                 <span className="mt-2 block">{w.name}</span>
               </button>

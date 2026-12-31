@@ -28,6 +28,7 @@ export function resolveWallpaper(id: string, hour: number): string {
 
 // The matching CSS variables live in app/globals.css under [data-wallpaper].
 export const WALLPAPERS: WallpaperInfo[] = [
+  { id: "dynamic", name: "Dynamic" },
   photo("starry", "Starry Peaks"),
   photo("violet", "Violet Night"),
   photo("clouds", "Sea of Clouds"),
