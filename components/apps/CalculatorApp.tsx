@@ -3,13 +3,15 @@
 import { useState, type ReactNode } from "react";
 import { Check, Minus, Plus } from "lucide-react";
 import { PRICING } from "@/lib/data";
-import { EMPTY, HINTS, MAX_PAGES, MIN_PAGES, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
 import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
   const [estimate, setEstimate] = useState<Estimate>(() => ({ ...EMPTY, ...(isKind(param) && { kind: param }) }));
-  const { kind, pages } = estimate;
+  const { kind, pages, extras } = estimate;
   const change = (patch: Partial<Estimate>) => setEstimate({ ...estimate, ...patch });
+  const toggle = (name: string) =>
+    change({ extras: extras.includes(name) ? extras.filter((e) => e !== name) : [...extras, name] });
 
   return (
     <div className="@container flex h-full flex-col bg-surface text-[14px]">
@@ -30,6 +32,13 @@ export function CalculatorApp({ param }: { param?: string }) {
               <output className="w-8 text-center text-[17px] font-semibold tabular-nums">{pages}</output>
               <IconButton label="More pages" Icon={Plus} disabled={pages >= MAX_PAGES} onClick={() => change({ pages: pages + 1 })} />
             </section>
+          )}
+          {hasExtras(kind) && (
+            <Section title="Anything else?">
+              {EXTRAS.map((name) => (
+                <Choice key={name} role="checkbox" checked={extras.includes(name)} label={name} onClick={() => toggle(name)} />
+              ))}
+            </Section>
           )}
         </div>
         <aside className="shrink-0 border-t border-line bg-chrome px-4 py-3 @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
