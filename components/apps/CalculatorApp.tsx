@@ -1,0 +1,74 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { Check } from "lucide-react";
+import { PRICING } from "@/lib/data";
+import { EMPTY, HINTS, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { Toolbar } from "./ui";
+
+export function CalculatorApp({ param }: { param?: string }) {
+  const [estimate, setEstimate] = useState<Estimate>(() => ({ ...EMPTY, ...(isKind(param) && { kind: param }) }));
+  const { kind } = estimate;
+  const change = (patch: Partial<Estimate>) => setEstimate({ ...estimate, ...patch });
+
+  return (
+    <div className="@container flex h-full flex-col bg-surface text-[14px]">
+      <Toolbar>
+        <h2 className="min-w-0 flex-1 truncate text-[15px] font-bold">Calculator</h2>
+      </Toolbar>
+      <div className="flex min-h-0 flex-1 flex-col @2xl:flex-row">
+        <div className="thin-scrollbar min-h-0 flex-1 space-y-7 overflow-y-auto px-4 py-5">
+          <Section title="What do you need?" role="radiogroup">
+            {PRICING.map((p) => (
+              <Choice key={p.id} role="radio" checked={p.id === kind} label={p.label} hint={HINTS[p.id]} onClick={() => change({ kind: p.id })} />
+            ))}
+          </Section>
+        </div>
+        <aside className="shrink-0 border-t border-line bg-chrome px-4 py-3 @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
+          <p className="text-[12px] text-ink-2">Starting price</p>
+          <p aria-live="polite" className="text-[26px] font-bold leading-tight tracking-tight @2xl:text-[38px]">{startingPrice(kind)}</p>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+function Section({ title, role = "group", children }: { title: string; role?: "group" | "radiogroup"; children: ReactNode }) {
+  return (
+    <section>
+      <h3 className="text-[15px] font-bold">{title}</h3>
+      <div role={role} aria-label={title} className="mt-2.5 grid gap-2 @md:grid-cols-2">{children}</div>
+    </section>
+  );
+}
+
+interface ChoiceProps {
+  role: "radio" | "checkbox";
+  checked: boolean;
+  label: string;
+  hint?: string;
+  onClick: () => void;
+}
+
+function Choice({ role, checked, label, hint, onClick }: ChoiceProps) {
+  return (
+    <button
+      role={role}
+      aria-checked={checked}
+      onClick={onClick}
+      className={`flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-left active:opacity-80 ${checked ? "bg-accent/12 ring-2 ring-accent" : "bg-fill"}`}
+    >
+      <span
+        className={`flex h-5 w-5 shrink-0 items-center justify-center text-white ${role === "radio" ? "rounded-full" : "rounded-md"} ${
+          checked ? "bg-accent" : "border-[1.5px] border-ink-2/60"
+        }`}
+      >
+        {checked && <Check className="h-3.5 w-3.5" strokeWidth={3.2} />}
+      </span>
+      <span className="min-w-0 leading-snug">
+        <span className="block font-semibold">{label}</span>
+        {hint && <span className="block text-[12px] text-ink-2">{hint}</span>}
+      </span>
+    </button>
+  );
+}

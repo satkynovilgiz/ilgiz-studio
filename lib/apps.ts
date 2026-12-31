@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import {
   AboutIcon,
+  CalculatorIcon,
   CalendarIcon,
   FinderIcon,
   GitHubIcon,
@@ -24,6 +25,7 @@ export type AppId =
   | "messages"
   | "photos"
   | "calendar"
+  | "calculator"
   | "notes"
   | "terminal"
   | "settings"
@@ -54,6 +56,7 @@ export const APPS: Record<AppId, AppInfo> = {
   messages: app("messages", "Messages", MessagesIcon, [560, 600]),
   photos: app("photos", "Photos", PhotosIcon, [940, 620]),
   calendar: app("calendar", "Calendar", CalendarIcon, [820, 600]),
+  calculator: app("calculator", "Calculator", CalculatorIcon, [800, 620]),
   notes: app("notes", "Notes", NotesIcon, [860, 580]),
   terminal: app("terminal", "Terminal", TerminalIcon, [680, 440]),
   settings: app("settings", "System Settings", SettingsIcon, [760, 580]),

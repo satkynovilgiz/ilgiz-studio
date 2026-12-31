@@ -1,5 +1,6 @@
 import type { AppId } from "@/lib/apps";
 import { AboutApp } from "./AboutApp";
+import { CalculatorApp } from "./CalculatorApp";
 import { CalendarApp } from "./CalendarApp";
 import { FinderApp } from "./FinderApp";
 import { MailApp } from "./MailApp";
@@ -18,6 +19,7 @@ export function AppContent({ id, param }: { id: AppId; param?: string }) {
     case "messages": return <MessagesApp />;
     case "photos": return <PhotosApp />;
     case "calendar": return <CalendarApp />;
+    case "calculator": return <CalculatorApp param={param} />;
     case "notes": return <NotesApp param={param} />;
     case "terminal": return <TerminalApp />;
     case "settings": return <SettingsApp param={param} />;
