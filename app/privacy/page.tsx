@@ -15,7 +15,9 @@ export default function PrivacyPage() {
       </p>
       <p>
         Your desktop settings, such as the wallpaper, theme and icon positions,
-        are saved in your own browser and never leave it.
+        are saved in your own browser and never leave it. A message draft or
+        price estimate is kept only until you close the page, and is sent only
+        if you send it yourself.
       </p>
       <p>
         Any information you choose to share via email, LinkedIn, Telegram, or
