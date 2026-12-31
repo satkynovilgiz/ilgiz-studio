@@ -14,14 +14,17 @@ function CallRequest({ day, onAsk }: { day: Date; onAsk: (message: string) => vo
   const slots = HOURS.map((hour) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour));
   const clock = (slot: Date) => slot.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
   return (
     <section aria-label={`Call on ${date}`} className="shrink-0 border-t border-line bg-chrome py-3">
       <h3 className="px-4 text-[14px] font-bold">{date}</h3>
+      <p className="px-4 text-[12px] text-ink-2">Suggest a time in your time zone, {zone.replaceAll("_", " ")}. I’ll reply to confirm.</p>
       <div className="mt-2 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none]">
         {slots.map((slot) => (
           <button
             key={slot.getHours()}
-            onClick={() => onAsk(`Call on ${date}\nHi Ilgiz,\n\nCould we talk on ${date} at ${clock(slot)}?\n\nIt’s about: `)}
+            onClick={() => onAsk(`Call on ${date}\nHi Ilgiz,\n\nCould we talk on ${date} at ${clock(slot)} (${zone} time)?\n\nIt’s about: `)}
             className="h-9 shrink-0 rounded-full bg-fill px-3.5 text-[13px] font-medium tabular-nums hover:bg-accent hover:text-white active:opacity-80 pointer-coarse:h-11"
           >
             {clock(slot)}
