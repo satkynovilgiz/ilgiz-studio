@@ -72,7 +72,7 @@ export function FinderApp({ param = "all" }: { param?: string }) {
       <Chips items={nav} />
 
       <div
-        className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-4"
+        className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-2 py-3"
         onClick={() => setSelected(null)}
         onKeyDown={(event) => {
           // Space previews the selected file; Enter still opens it.
@@ -87,7 +87,7 @@ export function FinderApp({ param = "all" }: { param?: string }) {
             {q ? `Nothing matches “${query.trim()}”` : "Trash is empty"}
           </p>
         ) : view === "grid" ? (
-          <ul className="grid grid-cols-1 gap-4 @md:grid-cols-2 @4xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-1 gap-y-3 @md:grid-cols-2 @4xl:grid-cols-3">
             {files.map((p) => (
               <li key={p.id}>
                 <button
