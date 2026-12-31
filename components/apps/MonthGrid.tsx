@@ -64,7 +64,7 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
                 {date.getDate()}
               </span>
               <span className="mt-auto hidden w-full truncate rounded bg-accent px-1.5 py-0.5 text-left text-[11px] text-white group-enabled:group-hover:block group-focus-visible:block">
-                Book a call
+                Ask for a call
               </span>
             </button>
           );
