@@ -37,7 +37,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
         <h2 className="text-[15px] font-bold">{nav.find((n) => n.active)?.label}</h2>
       </Toolbar>
       <Chips items={nav} />
-      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-5">
+      <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto p-4">
         {pane === "appearance" && (
           <Group>
             <div role="radiogroup" aria-label="Appearance" className="flex justify-around gap-3 py-5">
