@@ -1,5 +1,6 @@
 import type {
   AboutRow,
+  PriceId,
   PricingItem,
   Project,
   ProcessStep,
@@ -92,12 +93,21 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
+export const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
+
+const from = (id: PriceId, label: string, amount: number): PricingItem => ({
+  id,
+  label,
+  amount,
+  price: `from ${dollars(amount)}`,
+});
+
 export const PRICING: PricingItem[] = [
-  { label: "Minor edits", price: "from $80" },
-  { label: "One-page site", price: "from $450" },
-  { label: "Multi-page site", price: "from $900" },
-  { label: "Online store", price: "from $1,600" },
-  { label: "Custom complex project", price: "calculated individually" },
+  from("edits", "Minor edits", 80),
+  from("one-page", "One-page site", 450),
+  from("multi-page", "Multi-page site", 900),
+  from("store", "Online store", 1600),
+  { id: "custom", label: "Custom complex project", price: "calculated individually" },
 ];
 
 export const ABOUT_ROWS: AboutRow[] = [
