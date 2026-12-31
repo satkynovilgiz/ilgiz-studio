@@ -23,7 +23,7 @@ export function Spotlight() {
   };
 
   return (
-    <div className="fixed inset-0 z-[1200] flex justify-center px-4 pt-[max(18vh,72px)] short:pt-3" onPointerDown={() => setOverlay(null)}>
+    <div className="fixed inset-0 z-[1200] flex justify-center bg-black/35 px-4 pt-[max(18vh,72px)] backdrop-blur-md mac:bg-transparent mac:backdrop-blur-none short:pt-3" onPointerDown={() => setOverlay(null)}>
       <motion.div
         role="dialog"
         aria-label="Spotlight search"
