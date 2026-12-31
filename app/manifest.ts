@@ -12,6 +12,11 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#0d1530",
     theme_color: "#0d1530",
+    shortcuts: [
+      { name: "Projects", url: "/#finder" },
+      { name: "Price Calculator", url: "/#calculator" },
+      { name: "Contact", url: "/#mail" },
+    ],
     icons: [{ src: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   };
 }
