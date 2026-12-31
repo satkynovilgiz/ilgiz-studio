@@ -91,9 +91,14 @@ function NoteBody({ id }: { id: NoteInfo["id"] }) {
             </tbody>
           </table>
           <p className="mt-4 text-ink-2">These are starting points. You get an exact quote after the briefing call.</p>
-          <button onClick={() => open("mail", "Quote request")} className="mt-5 rounded-full bg-accent px-5 py-2 font-semibold text-white active:opacity-80">
-            Ask for a quote
-          </button>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <button onClick={() => open("calculator")} className="rounded-full bg-accent px-5 py-2 font-semibold text-white active:opacity-80">
+              Estimate your site
+            </button>
+            <button onClick={() => open("mail", "Quote request")} className="rounded-full bg-fill px-5 py-2 font-semibold active:opacity-80">
+              Ask for a quote
+            </button>
+          </div>
         </div>
       );
     case "secrets":
