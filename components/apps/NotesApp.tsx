@@ -31,10 +31,10 @@ export function NotesApp({ param = "about" }: { param?: string }) {
         </aside>
         <div className="flex min-w-0 flex-1 flex-col bg-surface">
           <Toolbar split>
-            <span className="text-[15px] font-bold">Notes</span>
+            <span className="text-[15px] font-bold @2xl:pl-6">Notes</span>
           </Toolbar>
           <Chips items={NOTES.map((n) => ({ label: n.title, active: n.id === note.id, onClick: () => setId(n.id) }))} />
-          <article key={note.id} className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 text-[15px] leading-relaxed @2xl:px-10">
+          <article key={note.id} className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-6 text-[15px] leading-relaxed @2xl:px-10">
             <h2 className="mb-4 text-[26px] font-bold leading-tight tracking-tight">{note.title}</h2>
             <NoteBody id={note.id} />
           </article>
