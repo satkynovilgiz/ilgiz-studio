@@ -65,6 +65,7 @@ export function MenuBar() {
       { label: "About Me", run: () => open("notes", "about") },
       { label: "Process", run: () => open("notes", "process") },
       { label: "Pricing", run: () => open("notes", "pricing") },
+      { label: "Price Calculator", run: () => open("calculator") },
       { label: "Contact", run: () => open("mail") },
       "divider",
       ...LINKS.map((link) => ({ label: `${link.name} ↗`, run: () => openLink(link.href) })),
