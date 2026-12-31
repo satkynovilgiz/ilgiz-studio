@@ -51,9 +51,11 @@ export function CalculatorApp({ param }: { param?: string }) {
             ))}
           </Section>
         </div>
-        <aside className="shrink-0 border-t border-line bg-chrome px-4 py-3 @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
-          <p className="text-[12px] text-ink-2">Starting price</p>
-          <p aria-live="polite" className="text-[26px] font-bold leading-tight tracking-tight @2xl:text-[38px]">{startingPrice(kind)}</p>
+        <aside className="flex shrink-0 items-center justify-between gap-4 border-t border-line bg-chrome px-4 py-3 @2xl:block @2xl:w-[270px] @2xl:border-l @2xl:border-t-0 @2xl:p-5">
+          <div>
+            <p className="text-[12px] text-ink-2">Starting price</p>
+            <p aria-live="polite" className="text-[26px] font-bold leading-tight tracking-tight @2xl:text-[38px]">{startingPrice(kind)}</p>
+          </div>
           <ul className="mt-4 hidden space-y-2 border-t border-line pt-4 text-[13px] @2xl:block">
             {describe(estimate).map((line) => (
               <li key={line} className="flex gap-2">
