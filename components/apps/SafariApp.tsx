@@ -8,6 +8,7 @@ import type { Project } from "@/lib/types";
 import { useHistory } from "@/lib/use-history";
 import { useWindows } from "@/lib/windows";
 import { ProjectArt } from "./ProjectArt";
+import { ShareButton } from "./ShareButton";
 import { IconButton, Toolbar } from "./ui";
 
 const START = "start";
@@ -30,6 +31,7 @@ export function SafariApp({ param = START }: { param?: string }) {
         <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} />
         <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} />
         <AddressBar key={address} address={address} onVisit={visit} />
+        {project && <ShareButton app="safari" param={project.id} />}
         <IconButton label="Start page" Icon={Home} onClick={() => go(START)} />
       </Toolbar>
       <div key={current} className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
