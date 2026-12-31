@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import { applyPreferences, usePreferences } from "@/lib/preferences";
+import { useDeepLink } from "@/lib/use-deep-link";
 import { useSystem } from "@/lib/system";
 import { ControlCenter } from "./ControlCenter";
 import { Launchpad } from "./Launchpad";
@@ -13,6 +14,7 @@ import { Spotlight } from "./Spotlight";
 export function Overlays() {
   const { overlay, setOverlay } = useSystem();
   const { brightness } = usePreferences();
+  useDeepLink();
 
   useEffect(() => {
     applyPreferences();
