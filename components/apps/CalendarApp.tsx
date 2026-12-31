@@ -20,7 +20,7 @@ function CallRequest({ day, now, onAsk }: { day: Date; now: Date; onAsk: (messag
     <section aria-label={`Call on ${date}`} className="shrink-0 border-t border-line bg-chrome py-3">
       <h3 className="px-4 text-[14px] font-bold">{date}</h3>
       <p className="px-4 text-[12px] text-ink-2">Suggest a time in your time zone, {zone.replaceAll("_", " ")}. I’ll reply to confirm.</p>
-      <div className="mt-2 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none]">
+      <div className="mt-2 flex gap-2 overflow-x-auto mac:flex-wrap px-4 py-0.5 [scrollbar-width:none]">
         {slots.length === 0 && <p className="text-[13px]">No times left on this day. Pick another one.</p>}
         {slots.map((slot) => (
           <button
