@@ -3,15 +3,20 @@
 import { useState, type ReactNode } from "react";
 import { Check, Minus, Plus } from "lucide-react";
 import { PRICING } from "@/lib/data";
-import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, describe, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { EMPTY, EXTRAS, HINTS, MAX_PAGES, MIN_PAGES, TIMES, describe, estimateText, hasExtras, hasPages, isKind, startingPrice, type Estimate } from "@/lib/estimate";
+import { useWindows } from "@/lib/windows";
 import { IconButton, Toolbar } from "./ui";
 
 export function CalculatorApp({ param }: { param?: string }) {
+  const { open } = useWindows();
   const [estimate, setEstimate] = useState<Estimate>(() => ({ ...EMPTY, ...(isKind(param) && { kind: param }) }));
   const { kind, pages, extras, when } = estimate;
   const change = (patch: Partial<Estimate>) => setEstimate({ ...estimate, ...patch });
   const toggle = (name: string) =>
     change({ extras: extras.includes(name) ? extras.filter((e) => e !== name) : [...extras, name] });
+
+  const ask = () =>
+    open("mail", `Quote for a website\nHi Ilgiz,\n\nI’d like a quote for this:\n${estimateText(estimate)}\n\nA bit about the project: `);
 
   return (
     <div className="@container flex h-full flex-col bg-surface text-[14px]">
@@ -60,6 +65,9 @@ export function CalculatorApp({ param }: { param?: string }) {
           <p className="mt-4 hidden text-[12px] text-ink-2 @2xl:block">
             This is where the price starts. Pages and extras are priced in your quote, after a short call.
           </p>
+          <button onClick={ask} className="shrink-0 rounded-full bg-accent px-5 py-2.5 font-semibold text-white active:opacity-80 @2xl:mt-5 @2xl:w-full">
+            Ask for a quote
+          </button>
         </aside>
       </div>
     </div>
