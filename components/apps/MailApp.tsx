@@ -39,7 +39,7 @@ export function MailApp({ param }: { param?: string }) {
   };
 
   const row = "flex min-h-11 items-center gap-2 border-b border-line";
-  const input = "min-w-0 flex-1 bg-transparent py-2.5 outline-none placeholder:text-ink-2/70";
+  const input = "min-w-0 flex-1 bg-transparent py-2.5 outline-none placeholder:text-ink-2";
 
   return (
     <form onSubmit={send} className="@container flex h-full flex-col bg-surface text-[14px]">
@@ -72,7 +72,7 @@ export function MailApp({ param }: { param?: string }) {
         onChange={(event) => write({ subject, body: event.target.value })}
         aria-label="Message"
         placeholder="What are you building, and when do you need it live?"
-        className="thin-scrollbar min-h-24 flex-1 resize-none bg-transparent px-4 py-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-2/80"
+        className="thin-scrollbar min-h-24 flex-1 resize-none bg-transparent px-4 py-4 text-[15px] leading-relaxed outline-none placeholder:text-ink-2"
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-line bg-chrome px-4 py-3 text-[13px]">
         <span className="w-full text-ink-2 @xl:w-auto">I usually reply within a day. Prefer chat?</span>
