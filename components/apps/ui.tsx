@@ -53,7 +53,7 @@ export function SidebarItem({ label, Icon, active, onClick }: NavItem) {
       aria-current={active ? "true" : undefined}
       className={`flex h-[30px] w-full items-center gap-2 rounded-lg px-2 text-left pointer-coarse:h-11 pointer-coarse:gap-3 ${active ? "bg-accent text-white" : "hover:bg-fill"}`}
     >
-      {Icon && <Icon className={`h-4 w-4 shrink-0 ${active ? "" : "text-accent"}`} />}
+      {Icon && <Icon className={`h-4 w-4 shrink-0 ${active ? "" : "text-accent-ink"}`} />}
       <span className="truncate">{label}</span>
     </button>
   );

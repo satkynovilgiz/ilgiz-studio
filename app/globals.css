@@ -10,6 +10,7 @@
 :root {
   color-scheme: light;
   --accent: #0a6cf0;
+  --accent-ink: var(--accent);
   --surface: #ffffff;
   --chrome: #f6f6f7;
   --sidebar: rgba(236, 237, 241, 0.86);
@@ -24,6 +25,7 @@
 
 .dark {
   color-scheme: dark;
+  --accent-ink: color-mix(in srgb, var(--accent) 62%, white);
   --surface: #1e1e20;
   --chrome: #29292c;
   --sidebar: rgba(40, 40, 45, 0.84);
@@ -38,6 +40,7 @@
 
 @theme inline {
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-surface: var(--surface);
   --color-chrome: var(--chrome);
   --color-sidebar: var(--sidebar);

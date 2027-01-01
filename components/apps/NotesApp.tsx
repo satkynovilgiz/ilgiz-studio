@@ -46,7 +46,7 @@ export function NotesApp({ param = "about" }: { param?: string }) {
 
 function NoteBody({ id }: { id: NoteInfo["id"] }) {
   const { open } = useWindows();
-  const link = "font-medium text-accent underline underline-offset-2";
+  const link = "font-medium text-accent-ink underline underline-offset-2";
 
   switch (id) {
     case "about":
