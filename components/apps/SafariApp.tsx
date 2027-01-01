@@ -29,7 +29,7 @@ export function SafariApp({ param = START }: { param?: string }) {
     <div className="@container flex h-full flex-col bg-surface">
       <Toolbar>
         <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} />
-        <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} />
+        <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} className="@max-md:hidden" />
         <AddressBar key={address} address={address} onVisit={visit} />
         {project && <ShareButton app="safari" param={project.id} />}
         <IconButton label="Start page" Icon={Home} onClick={() => go(START)} />
@@ -51,7 +51,7 @@ function AddressBar({ address, onVisit }: { address: string; onVisit: (value: st
         onVisit(value);
       }}
     >
-      <Search className="h-3.5 w-3.5 shrink-0 text-ink-2" />
+      <Search className="h-3.5 w-3.5 shrink-0 text-ink-2 @max-md:hidden" />
       <input
         value={value}
         onChange={(event) => setValue(event.target.value)}
