@@ -57,9 +57,9 @@ function AddressBar({ address, onVisit }: { address: string; onVisit: (value: st
         onChange={(event) => setValue(event.target.value)}
         onFocus={(event) => event.target.select()}
         aria-label="Address"
-        placeholder="Search projects or enter address"
+        placeholder="Search or enter address"
         spellCheck={false}
-        className="w-full min-w-0 bg-transparent text-center text-[13px] outline-none placeholder:text-ink-2"
+        className="w-full min-w-0 bg-transparent text-ellipsis text-center text-[13px] outline-none placeholder:text-ink-2"
       />
     </form>
   );
