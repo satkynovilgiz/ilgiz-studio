@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, ReactNode } from "react";
+import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
 
 /**
  * Shared window furniture. data-drag marks areas that move the window.
@@ -61,8 +61,14 @@ export function SidebarItem({ label, Icon, active, onClick }: NavItem) {
 
 /** Stands in for the sidebar when the window is narrow or on a phone. */
 export function Chips({ items }: { items: NavItem[] }) {
+  const row = useRef<HTMLDivElement>(null);
+  const active = items.findIndex((item) => item.active);
+  useEffect(() => {
+    row.current?.children[active]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [active]);
+
   return (
-    <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-line px-4 py-2 text-[13px] [scrollbar-width:none] @2xl:hidden">
+    <div ref={row} className="flex shrink-0 gap-1.5 scroll-px-4 overflow-x-auto border-b border-line px-4 py-2 text-[13px] [scrollbar-width:none] @2xl:hidden">
       {items.map((item) => (
         <button
           key={item.label}
