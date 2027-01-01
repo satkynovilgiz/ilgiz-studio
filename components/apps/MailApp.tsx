@@ -57,7 +57,7 @@ export function MailApp({ param }: { param?: string }) {
         <div className={row}>
           <span className="text-ink-2">To:</span>
           <span className="min-w-0 flex-1 truncate">
-            <span className="rounded-md bg-accent/15 px-2 py-0.5 font-medium">{SOCIAL.email}</span>
+            <span className="rounded-md bg-accent/15 px-2 py-0.5 font-medium max-[359px]:px-1 max-[359px]:text-[12px]">{SOCIAL.email}</span>
           </span>
           <IconButton label="Copy email address" Icon={Copy} onClick={() => copy(SOCIAL.email)} />
         </div>
