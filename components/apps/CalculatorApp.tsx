@@ -118,7 +118,7 @@ function Choice({ role, checked, label, hint, onClick }: ChoiceProps) {
       </span>
       <span className="min-w-0 leading-snug">
         <span className="block font-semibold">{label}</span>
-        {hint && <span className="block text-[12px] text-ink-2">{hint}</span>}
+        {hint && <span className="block text-pretty text-[12px] text-ink-2">{hint}</span>}
       </span>
     </button>
   );
