@@ -18,6 +18,8 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
   const isPicked = (d: Date) => d.toDateString() === picked?.toDateString();
 
   if (compact) {
+    // A sixth week has to fit in the same square.
+    const day = lead + count > 35 ? "h-[15px] w-[15px] max-[359px]:h-3 max-[359px]:w-3" : "h-[17px] w-[17px] max-[359px]:h-[14px] max-[359px]:w-[14px]";
     return (
       <span className="mt-1 grid flex-1 grid-cols-7 place-items-center text-[10px] font-medium max-[359px]:text-[8.5px]">
         {WEEKDAYS.map((d) => <span key={d} className="opacity-55">{d[0]}</span>)}
@@ -25,7 +27,7 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
         {Array.from({ length: count }, (_, i) => (
           <span
             key={i}
-            className={`flex h-[17px] w-[17px] max-[359px]:h-[14px] max-[359px]:w-[14px] items-center justify-center rounded-full ${
+            className={`flex ${day} items-center justify-center rounded-full ${
               isToday(new Date(year, index, i + 1)) ? "bg-[#d92b31] font-bold text-white" : ""
             }`}
           >
