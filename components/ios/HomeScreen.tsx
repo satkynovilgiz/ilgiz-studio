@@ -49,7 +49,7 @@ export function HomeScreen() {
 
       <button
         onClick={() => setOverlay("spotlight")}
-        className="glass mx-auto mb-3 flex h-[30px] short:mb-2 short:h-[26px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-white"
+        className="glass tap mx-auto mb-3 flex h-[30px] short:mb-2 short:h-[26px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-white"
       >
         <Search className="h-3 w-3" strokeWidth={3} />
         Search
