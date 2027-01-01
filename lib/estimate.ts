@@ -22,7 +22,7 @@ export const EXTRAS = [
   "Animations",
   "More than one language",
   "Booking or request form",
-  "Move content from an old site",
+  "Move from an old site",
 ];
 
 export const TIMES = ["No rush", "In 1–2 months", "As soon as possible"];

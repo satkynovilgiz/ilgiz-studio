@@ -10,7 +10,7 @@ import { useWindows } from "@/lib/windows";
 
 export function ProfileWidget() {
   const { open } = useWindows();
-  const button = "flex-1 rounded-full py-1.5 text-[13px] font-semibold active:opacity-70";
+  const button = "tap flex-1 rounded-full py-1.5 text-[13px] font-semibold active:opacity-70";
   return (
     <section className="glass flex flex-col justify-between rounded-[24px] p-4 text-ink">
       <div className="flex items-center gap-3.5">

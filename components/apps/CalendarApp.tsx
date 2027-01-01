@@ -51,7 +51,7 @@ export function CalendarApp() {
           <strong>{month.toLocaleDateString("en-US", { month: "long" })}</strong> {month.getFullYear()}
         </h2>
         <IconButton label="Previous month" Icon={ChevronLeft} onClick={() => setOffset(offset - 1)} />
-        <button onClick={() => setOffset(0)} className="h-8 rounded-lg bg-fill px-3 text-[13px] font-medium">Today</button>
+        <button onClick={() => setOffset(0)} className="tap h-8 rounded-lg bg-fill px-3 text-[13px] font-medium">Today</button>
         <IconButton label="Next month" Icon={ChevronRight} onClick={() => setOffset(offset + 1)} />
       </Toolbar>
       <p className="px-4 pb-1 pt-2.5 text-[13px] text-ink-2 short:hidden">Pick a day, then a time, to ask for a call.</p>

@@ -14,7 +14,7 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
         <img src="/icons/finder.webp" alt="" className="mx-auto h-16 w-16" />
         <h1 className="mt-4 text-[15px] font-bold">The desktop needs a restart</h1>
         <p className="mt-1.5 text-balance text-[13px]">Something went wrong. Your settings are safe.</p>
-        <button onClick={retry} className="mt-5 block w-full rounded-full bg-accent py-2 text-[14px] font-semibold text-white">
+        <button onClick={retry} className="mt-5 block w-full rounded-full bg-accent py-2 text-[14px] pointer-coarse:py-3 font-semibold text-white">
           Restart
         </button>
       </div>

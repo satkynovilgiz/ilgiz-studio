@@ -40,7 +40,7 @@ export function MessagesApp() {
   };
 
   const left = QUESTIONS.filter((q) => !asked.includes(q.id));
-  const chip = "rounded-full border border-accent/50 px-3.5 py-1.5 font-medium text-accent hover:bg-accent/10 active:opacity-70 disabled:opacity-40 pointer-coarse:py-2.5";
+  const chip = "rounded-full border border-accent/50 px-3.5 py-1.5 font-medium text-accent-ink hover:bg-accent/10 active:opacity-70 disabled:opacity-40 pointer-coarse:py-2.5";
 
   return (
     <div className="@container flex h-full flex-col bg-surface text-[14px] pointer-coarse:text-[16px]">

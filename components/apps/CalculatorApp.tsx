@@ -67,7 +67,7 @@ export function CalculatorApp({ param }: { param?: string }) {
           <ul className="mt-4 hidden space-y-2 border-t border-line pt-4 text-[13px] @2xl:block short:hidden!">
             {describe(estimate).map((line) => (
               <li key={line} className="flex gap-2">
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={3} />
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ink" strokeWidth={3} />
                 {line}
               </li>
             ))}
@@ -118,7 +118,7 @@ function Choice({ role, checked, label, hint, onClick }: ChoiceProps) {
       </span>
       <span className="min-w-0 leading-snug">
         <span className="block font-semibold">{label}</span>
-        {hint && <span className="block text-[12px] text-ink-2">{hint}</span>}
+        {hint && <span className="block text-pretty text-[12px] text-ink-2">{hint}</span>}
       </span>
     </button>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Home, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Compass, Home, Search } from "lucide-react";
 import { LINKS, openLink } from "@/lib/apps";
 import { PROJECTS } from "@/lib/data";
 import type { Project } from "@/lib/types";
@@ -9,7 +9,7 @@ import { useHistory } from "@/lib/use-history";
 import { useWindows } from "@/lib/windows";
 import { ProjectArt } from "./ProjectArt";
 import { ShareButton } from "./ShareButton";
-import { IconButton, Toolbar } from "./ui";
+import { Empty, IconButton, Toolbar } from "./ui";
 
 const START = "start";
 
@@ -28,14 +28,14 @@ export function SafariApp({ param = START }: { param?: string }) {
   return (
     <div className="@container flex h-full flex-col bg-surface">
       <Toolbar>
-        <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} />
-        <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} />
+        <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} className={canBack ? "" : "@max-[359px]:hidden"} />
+        <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} className="@max-md:hidden" />
         <AddressBar key={address} address={address} onVisit={visit} />
         {project && <ShareButton app="safari" param={project.id} />}
         <IconButton label="Start page" Icon={Home} onClick={() => go(START)} />
       </Toolbar>
       <div key={current} className="thin-scrollbar min-h-0 flex-1 overflow-y-auto">
-        {project ? <ProjectPage id={project.id} onOpen={go} /> : current === START ? <StartPage onOpen={go} /> : <NotFound address={current} />}
+        {project ? <ProjectPage id={project.id} onOpen={go} /> : current === START ? <StartPage onOpen={go} /> : <NotFound address={current} onHome={() => go(START)} />}
       </div>
     </div>
   );
@@ -51,15 +51,15 @@ function AddressBar({ address, onVisit }: { address: string; onVisit: (value: st
         onVisit(value);
       }}
     >
-      <Search className="h-3.5 w-3.5 shrink-0 text-ink-2" />
+      <Search className="h-3.5 w-3.5 shrink-0 text-ink-2 @max-md:hidden" />
       <input
         value={value}
         onChange={(event) => setValue(event.target.value)}
         onFocus={(event) => event.target.select()}
         aria-label="Address"
-        placeholder="Search projects or enter address"
+        placeholder="Search or enter address"
         spellCheck={false}
-        className="w-full min-w-0 bg-transparent text-center text-[13px] outline-none placeholder:text-ink-2"
+        className="w-full min-w-0 bg-transparent text-ellipsis text-center text-[13px] outline-none placeholder:text-ink-2"
       />
     </form>
   );
@@ -140,13 +140,13 @@ function ProjectPage({ id, onOpen }: { id: string; onOpen: (id: string) => void 
   );
 }
 
-function NotFound({ address }: { address: string }) {
+function NotFound({ address, onHome }: { address: string; onHome: () => void }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-      <h2 className="text-[20px] font-bold">Safari Can’t Open the Page</h2>
-      <p className="mt-2 max-w-sm text-[14px] text-ink-2">
-        “{address}” isn’t part of this portfolio. Try one of the projects on the start page.
-      </p>
-    </div>
+    <Empty Icon={Compass} title="Safari Can’t Open the Page">
+      <p className="mt-1.5 max-w-sm text-[14px] text-ink-2 [overflow-wrap:anywhere]">“{address}” isn’t part of this portfolio.</p>
+      <button onClick={onHome} className="mt-5 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-white active:opacity-80">
+        See all projects
+      </button>
+    </Empty>
   );
 }

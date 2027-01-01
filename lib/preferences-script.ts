@@ -15,12 +15,12 @@ export interface Preferences {
 }
 
 export const ACCENTS = [
-  { name: "Blue", value: "#0a7aff" },
+  { name: "Blue", value: "#0a6cf0" },
   { name: "Purple", value: "#a24bbf" },
-  { name: "Pink", value: "#e0458f" },
-  { name: "Red", value: "#e0383e" },
-  { name: "Orange", value: "#d9680b" },
-  { name: "Green", value: "#2f8f3e" },
+  { name: "Pink", value: "#d4307c" },
+  { name: "Red", value: "#d62f36" },
+  { name: "Orange", value: "#b95506" },
+  { name: "Green", value: "#2a8138" },
   { name: "Graphite", value: "#6e6e73" },
 ];
 

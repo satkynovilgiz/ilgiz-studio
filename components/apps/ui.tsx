@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, ReactNode } from "react";
+import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
 
 /**
  * Shared window furniture. data-drag marks areas that move the window.
@@ -53,7 +53,7 @@ export function SidebarItem({ label, Icon, active, onClick }: NavItem) {
       aria-current={active ? "true" : undefined}
       className={`flex h-[30px] w-full items-center gap-2 rounded-lg px-2 text-left pointer-coarse:h-11 pointer-coarse:gap-3 ${active ? "bg-accent text-white" : "hover:bg-fill"}`}
     >
-      {Icon && <Icon className={`h-4 w-4 shrink-0 ${active ? "" : "text-accent"}`} />}
+      {Icon && <Icon className={`h-4 w-4 shrink-0 ${active ? "" : "text-accent-ink"}`} />}
       <span className="truncate">{label}</span>
     </button>
   );
@@ -61,18 +61,34 @@ export function SidebarItem({ label, Icon, active, onClick }: NavItem) {
 
 /** Stands in for the sidebar when the window is narrow or on a phone. */
 export function Chips({ items }: { items: NavItem[] }) {
+  const row = useRef<HTMLDivElement>(null);
+  const active = items.findIndex((item) => item.active);
+  useEffect(() => {
+    row.current?.children[active]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [active]);
+
   return (
-    <div className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-line px-4 py-2 text-[13px] [scrollbar-width:none] @2xl:hidden">
+    <div ref={row} className="flex shrink-0 gap-1.5 scroll-px-4 overflow-x-auto border-b border-line px-4 py-2 text-[13px] [scrollbar-width:none] @2xl:hidden">
       {items.map((item) => (
         <button
           key={item.label}
           onClick={item.onClick}
           aria-current={item.active ? "true" : undefined}
-          className={`h-8 shrink-0 rounded-full px-3.5 font-medium pointer-coarse:h-9 ${item.active ? "bg-accent text-white" : "bg-fill"}`}
+          className={`tap h-8 shrink-0 rounded-full px-3.5 font-medium pointer-coarse:h-9 ${item.active ? "bg-accent text-white" : "bg-fill"}`}
         >
           {item.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+export function Empty({ Icon, title, children }: { Icon: ComponentType<{ className?: string; strokeWidth?: number }>; title: string; children?: ReactNode }) {
+  return (
+    <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+      <Icon className="h-12 w-12 text-ink-2/60" strokeWidth={1.3} />
+      <h3 className="mt-3 text-[17px] font-bold">{title}</h3>
+      {children}
     </div>
   );
 }

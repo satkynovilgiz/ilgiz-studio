@@ -16,7 +16,7 @@ export function AboutApp() {
         {ABOUT_ROWS.map((row) => (
           <div key={row.label} className="grid grid-cols-[42%_1fr] gap-3">
             <dt className="text-right font-medium">{row.label}</dt>
-            <dd className="text-left text-ink-2">{row.value}</dd>
+            <dd className="text-pretty text-left text-ink-2">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -29,10 +29,10 @@ export function AboutApp() {
           </li>
         ))}
       </ul>
-      <button onClick={() => open("notes", "about")} className="mt-6 rounded-full bg-fill px-5 py-2 text-[13px] font-medium active:opacity-70">
+      <button onClick={() => open("notes", "about")} className="tap mt-6 rounded-full bg-fill px-5 py-2 text-[13px] font-medium active:opacity-70">
         More Info…
       </button>
-      <p className="mt-auto pt-5 text-[11px] text-ink-2">© 2026 ILGIZ.STUDIO</p>
+      <p className="mt-auto pt-5 text-[11px] text-ink-2">© {new Date().getFullYear()} ILGIZ.STUDIO</p>
     </div>
   );
 }
