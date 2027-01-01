@@ -67,7 +67,7 @@ export function Spotlight() {
                 run(cursor);
               }
             }}
-            className="w-full bg-transparent text-[22px] outline-none placeholder:text-ink/45"
+            className="w-full bg-transparent text-[22px] outline-none placeholder:text-ink/65"
           />
         </label>
         <ul id="spotlight-results" role="listbox" aria-label={query.trim() ? "Results" : "Suggestions"} className="thin-scrollbar max-h-[min(400px,48dvh)] overflow-y-auto border-t border-line p-2">
@@ -83,7 +83,7 @@ export function Spotlight() {
             >
               <span className="h-7 w-7"><result.Icon /></span>
               <span className="flex-1 truncate">{result.title}</span>
-              <span className="text-[13px] opacity-65">{result.kind}</span>
+              <span className={`text-[13px] ${i === cursor ? "" : "opacity-75"}`}>{result.kind}</span>
             </li>
           ))}
           {results.length === 0 && <li className="px-3 py-3 text-[15px] opacity-65">No results for “{query.trim()}”</li>}
