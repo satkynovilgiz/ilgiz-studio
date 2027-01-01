@@ -68,6 +68,10 @@ p {
   text-wrap: pretty;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
 button,
 summary {
   cursor: default;
