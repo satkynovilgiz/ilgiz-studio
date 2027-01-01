@@ -51,7 +51,7 @@ export function FinderApp({ param = "all" }: { param?: string }) {
       }
     >
       <Toolbar split>
-        <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} />
+        <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} className={canBack ? "" : "@max-[359px]:hidden"} />
         <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} className="@max-md:hidden" />
         <h2 className="min-w-0 flex-1 truncate text-[15px] font-bold">{folder.label}</h2>
         {selected && (
@@ -59,7 +59,7 @@ export function FinderApp({ param = "all" }: { param?: string }) {
         )}
         <IconButton label="Icon view" Icon={LayoutGrid} active={view === "grid"} onClick={() => setView("grid")} className={view === "grid" ? "@max-md:hidden" : ""} />
         <IconButton label="List view" Icon={List} active={view === "list"} onClick={() => setView("list")} className={view === "list" ? "@max-md:hidden" : ""} />
-        <label className="flex h-8 w-28 items-center gap-1.5 rounded-full bg-fill px-2.5 @2xl:w-40">
+        <label className="flex h-8 w-24 items-center @min-[360px]:w-28 gap-1.5 rounded-full bg-fill px-2.5 @2xl:w-40">
           <Search className="h-3.5 w-3.5 shrink-0 text-ink-2" />
           <input
             value={query}
