@@ -77,7 +77,7 @@ export function MailApp({ param }: { param?: string }) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-line bg-chrome px-4 py-3 text-[13px]">
         <span className="w-full text-ink-2 @xl:w-auto">I usually reply within a day. Prefer chat?</span>
         {LINKS.filter((link) => link.id !== "github").map(({ id, name, Icon, href }) => (
-          <button key={id} type="button" onClick={() => openLink(href)} className="flex items-center gap-1.5 font-medium active:opacity-70">
+          <button key={id} type="button" onClick={() => openLink(href)} className="tap flex items-center gap-1.5 font-medium active:opacity-70 pointer-coarse:py-1">
             <span className="h-5 w-5"><Icon /></span>
             {name}
           </button>
