@@ -58,7 +58,7 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
               onClick={() => onPick?.(date)}
               className={`group flex flex-col items-end border-b border-r border-line p-1.5 text-[13px] enabled:hover:bg-fill ${
                 weekend ? "bg-fill/40" : ""
-              } ${outside || date < midnight ? "text-ink-2/60" : ""}`}
+              } ${date < midnight ? "text-ink-2/60" : outside ? "text-ink-2" : ""}`}
             >
               <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${isPicked(date) ? "bg-accent font-semibold text-white" : isToday(date) ? "bg-[#e5342f] font-semibold text-white" : ""}`}>
                 {date.getDate()}
