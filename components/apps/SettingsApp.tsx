@@ -36,7 +36,7 @@ function Switch({ label, on, onChange }: { label: string; on: boolean; onChange:
       aria-checked={on}
       aria-label={label}
       onClick={() => onChange(!on)}
-      className={`h-[24px] w-[42px] shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-accent" : "bg-ink/25"}`}
+      className={`tap h-[24px] w-[42px] shrink-0 rounded-full p-0.5 transition-colors ${on ? "bg-accent" : "bg-ink/25"}`}
     >
       <span className={`block h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? "translate-x-[18px]" : ""}`} />
     </button>
@@ -76,7 +76,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
               Accent color
-              <span role="radiogroup" aria-label="Accent color" className="flex gap-2.5">
+              <span role="radiogroup" aria-label="Accent color" className="flex gap-2.5 pointer-coarse:w-full pointer-coarse:max-w-sm pointer-coarse:justify-between">
                 {ACCENTS.map((a) => (
                   <button
                     key={a.value}
@@ -85,7 +85,7 @@ export function SettingsApp({ param = "appearance" }: { param?: string }) {
                     aria-label={a.name}
                     title={a.name}
                     onClick={() => setPreferences({ accent: a.value })}
-                    className={`h-[22px] w-[22px] rounded-full pointer-coarse:h-7 pointer-coarse:w-7 ${prefs.accent === a.value ? `ring-2 ${ring}` : ""}`}
+                    className={`tap h-[22px] w-[22px] rounded-full pointer-coarse:h-7 pointer-coarse:w-7 ${prefs.accent === a.value ? `ring-2 ${ring}` : ""}`}
                     style={{ background: a.value }}
                   />
                 ))}
