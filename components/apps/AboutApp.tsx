@@ -29,7 +29,7 @@ export function AboutApp() {
           </li>
         ))}
       </ul>
-      <button onClick={() => open("notes", "about")} className="mt-6 rounded-full bg-fill px-5 py-2 text-[13px] font-medium active:opacity-70">
+      <button onClick={() => open("notes", "about")} className="tap mt-6 rounded-full bg-fill px-5 py-2 text-[13px] font-medium active:opacity-70">
         More Info…
       </button>
       <p className="mt-auto pt-5 text-[11px] text-ink-2">© 2026 ILGIZ.STUDIO</p>

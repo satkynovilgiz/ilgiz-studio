@@ -68,7 +68,7 @@ export function Chips({ items }: { items: NavItem[] }) {
           key={item.label}
           onClick={item.onClick}
           aria-current={item.active ? "true" : undefined}
-          className={`h-8 shrink-0 rounded-full px-3.5 font-medium pointer-coarse:h-9 ${item.active ? "bg-accent text-white" : "bg-fill"}`}
+          className={`tap h-8 shrink-0 rounded-full px-3.5 font-medium pointer-coarse:h-9 ${item.active ? "bg-accent text-white" : "bg-fill"}`}
         >
           {item.label}
         </button>

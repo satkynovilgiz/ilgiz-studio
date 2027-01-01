@@ -48,7 +48,7 @@ export function MailApp({ param }: { param?: string }) {
         {(subject || body) && (
           <IconButton label="Discard draft" Icon={Trash2} onClick={() => write({ subject: "", body: "" })} />
         )}
-        <button type="submit" className="flex h-8 items-center gap-1.5 rounded-full bg-accent px-3.5 text-[13px] font-semibold text-white active:opacity-80">
+        <button type="submit" className="tap flex h-8 items-center gap-1.5 rounded-full bg-accent px-3.5 text-[13px] font-semibold text-white active:opacity-80">
           <Send className="h-3.5 w-3.5" />
           Send
         </button>

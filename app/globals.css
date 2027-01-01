@@ -164,6 +164,18 @@ summary {
   }
 }
 
+/* Small on screen, but at least a fingertip tall to touch. */
+@media (pointer: coarse) {
+  .tap {
+    position: relative;
+  }
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -8px -3px;
+  }
+}
+
 /* iOS Safari zooms the page when a focused field is smaller than 16px. */
 @media (pointer: coarse) {
   input,
