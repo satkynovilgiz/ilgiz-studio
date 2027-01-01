@@ -26,7 +26,7 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
           <span
             key={i}
             className={`flex h-[17px] w-[17px] max-[359px]:h-[14px] max-[359px]:w-[14px] items-center justify-center rounded-full ${
-              isToday(new Date(year, index, i + 1)) ? "bg-[#e5342f] font-bold text-white" : ""
+              isToday(new Date(year, index, i + 1)) ? "bg-[#d92b31] font-bold text-white" : ""
             }`}
           >
             {i + 1}
@@ -60,7 +60,7 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
                 weekend ? "bg-fill/40" : ""
               } ${date < midnight ? "text-ink-2/60" : outside ? "text-ink-2" : ""}`}
             >
-              <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${isPicked(date) ? "bg-accent font-semibold text-white" : isToday(date) ? "bg-[#e5342f] font-semibold text-white" : ""}`}>
+              <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1 ${isPicked(date) ? "bg-accent font-semibold text-white" : isToday(date) ? "bg-[#d92b31] font-semibold text-white" : ""}`}>
                 {date.getDate()}
               </span>
               <span className="mt-auto hidden w-full truncate rounded bg-accent px-1.5 py-0.5 text-left text-[11px] text-white group-enabled:group-hover:block group-focus-visible:block">
