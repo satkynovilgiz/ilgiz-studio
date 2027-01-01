@@ -28,7 +28,7 @@ export function SafariApp({ param = START }: { param?: string }) {
   return (
     <div className="@container flex h-full flex-col bg-surface">
       <Toolbar>
-        <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} />
+        <IconButton label="Back" Icon={ChevronLeft} disabled={!canBack} onClick={back} className={canBack ? "" : "@max-[359px]:hidden"} />
         <IconButton label="Forward" Icon={ChevronRight} disabled={!canForward} onClick={forward} className="@max-md:hidden" />
         <AddressBar key={address} address={address} onVisit={visit} />
         {project && <ShareButton app="safari" param={project.id} />}
