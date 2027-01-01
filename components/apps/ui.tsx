@@ -83,6 +83,16 @@ export function Chips({ items }: { items: NavItem[] }) {
   );
 }
 
+export function Empty({ Icon, title, children }: { Icon: ComponentType<{ className?: string; strokeWidth?: number }>; title: string; children?: ReactNode }) {
+  return (
+    <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+      <Icon className="h-12 w-12 text-ink-2/60" strokeWidth={1.3} />
+      <h3 className="mt-3 text-[17px] font-bold">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
 export function IconButton({
   label,
   Icon,

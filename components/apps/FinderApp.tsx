@@ -6,7 +6,7 @@ import { PROJECTS } from "@/lib/data";
 import { useHistory } from "@/lib/use-history";
 import { useWindows } from "@/lib/windows";
 import { ProjectArt } from "./ProjectArt";
-import { Chips, IconButton, SidebarItem, SidebarTitle, Split, Toolbar } from "./ui";
+import { Chips, Empty, IconButton, SidebarItem, SidebarTitle, Split, Toolbar } from "./ui";
 
 const FOLDERS = [
   { id: "all", label: "All Projects", Icon: LayoutGrid },
@@ -84,9 +84,7 @@ export function FinderApp({ param = "all" }: { param?: string }) {
         }}
       >
         {files.length === 0 ? (
-          <p className="flex h-full items-center justify-center text-[14px] text-ink-2">
-            {q ? `Nothing matches “${query.trim()}”` : "Trash is empty"}
-          </p>
+          <Empty Icon={q ? Search : Trash2} title={q ? `Nothing matches “${query.trim()}”` : "Trash is empty"} />
         ) : view === "grid" ? (
           <ul className="grid grid-cols-1 gap-x-1 gap-y-3 @md:grid-cols-2 @4xl:grid-cols-3">
             {files.map((p) => (
