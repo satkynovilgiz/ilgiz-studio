@@ -42,8 +42,8 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
   const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="grid grid-cols-7 border-b border-line pb-1.5 text-right text-[12px] text-ink-2">
-        {WEEKDAYS.map((d) => <span key={d} className="pr-2">{d}</span>)}
+      <div className="grid grid-cols-7 border-b border-line pb-1.5 text-right text-[12px] text-ink-2 max-[699px]:text-center">
+        {WEEKDAYS.map((d) => <span key={d} className="pr-2 max-[699px]:pr-0">{d}</span>)}
       </div>
       <div className="grid min-h-0 flex-1 grid-cols-7" style={{ gridTemplateRows: `repeat(${weeks}, minmax(0, 1fr))` }}>
         {Array.from({ length: weeks * 7 }, (_, i) => {
@@ -58,7 +58,7 @@ export function MonthGrid({ month, today, compact, picked, onPick }: Props) {
               aria-current={isToday(date) ? "date" : undefined}
               aria-pressed={isPicked(date)}
               onClick={() => onPick?.(date)}
-              className={`group flex flex-col items-end border-b border-r border-line p-1.5 text-[13px] enabled:hover:bg-fill ${
+              className={`group flex flex-col items-end border-b border-r max-[699px]:items-center [&:nth-child(7n)]:border-r-0 border-line p-1.5 text-[13px] enabled:hover:bg-fill ${
                 weekend ? "bg-fill/40" : ""
               } ${date < midnight ? "text-ink-2/60" : outside ? "text-ink-2" : ""}`}
             >
